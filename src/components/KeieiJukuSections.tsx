@@ -56,16 +56,10 @@ const KeieiJukuSections = () => {
 
       <Section heading={learning.heading}>
         <p className="text-foreground/80 leading-relaxed max-w-3xl mx-auto mb-8">{learning.body}</p>
-        <ol className="max-w-3xl mx-auto space-y-3">
-          {learning.steps.map((step, i) => (
-            <li key={step} className="glass-card p-5 flex gap-4 items-start">
-              <span className="w-8 h-8 shrink-0 rounded-full bg-primary/20 text-primary font-bold flex items-center justify-center">
-                {i + 1}
-              </span>
-              <span className="text-foreground/90 leading-relaxed pt-1">{step}</span>
-            </li>
-          ))}
-        </ol>
+        <div className="max-w-3xl mx-auto glass-card p-5">
+          <p className="text-sm font-semibold text-primary mb-3">{learning.questionLabel}</p>
+          <blockquote className="text-foreground/90 leading-relaxed">{learning.question}</blockquote>
+        </div>
       </Section>
 
       <Section heading={scope.heading}>
