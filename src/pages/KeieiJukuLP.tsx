@@ -43,7 +43,7 @@ const KeieiJukuLP = () => {
       <main>
         <section className="py-16 md:py-24">
           <div className="container mx-auto px-4 max-w-4xl text-center animate-fade-in">
-            <h1 className="text-4xl md:text-5xl font-bold mb-6 leading-tight">{hero.heading}</h1>
+            <h1 className="text-[1.6rem] sm:text-4xl md:text-5xl font-bold mb-6 leading-tight">{hero.heading}</h1>
             <p className="text-lg text-foreground/80 leading-relaxed mb-8">{hero.lead}</p>
             <Button variant="hero" size="lg" onClick={() => goToForm('otsu_hero', 'consult', true)}>
               {hero.button}
