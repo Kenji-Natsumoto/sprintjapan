@@ -37,14 +37,20 @@ function isValidString(str: unknown, maxLength: number): boolean {
 }
 
 function isValidInterests(interests: unknown): interests is string[] {
-  const allowedInterests = [
-    "プロダクト開発",
-    "AIチャットボット開発",
-    "業務フロー改善",
-    "IT技術顧問",
-    "その他",
-  ];
+  // /rfi は経営塾専用。画面は常に ['AIネイティブ経営塾'] を送る（空配列も通す）。
+  const allowedInterests = ["AIネイティブ経営塾"];
   return Array.isArray(interests) && interests.every(i => allowedInterests.includes(i));
+}
+
+type RequestType = "consult" | "whitepaper";
+
+function isValidRequestType(v: unknown): v is RequestType {
+  return v === "consult" || v === "whitepaper";
+}
+
+// source は英数字・_・- だけ、40文字まで。合わなければ空文字。
+function sanitizeSource(v: unknown): string {
+  return typeof v === "string" && /^[A-Za-z0-9_-]{0,40}$/.test(v) ? v : "";
 }
 
 interface RFIEmailRequest {
@@ -54,6 +60,8 @@ interface RFIEmailRequest {
   email: string;
   interests: string[];
   message: string;
+  requestType?: RequestType;
+  source?: string;
 }
 
 const handler = async (req: Request): Promise<Response> => {
@@ -78,6 +86,9 @@ const handler = async (req: Request): Promise<Response> => {
   try {
     const body = await req.json();
     const { company, department, name, email, interests, message } = body as RFIEmailRequest;
+    const rawRequestType = (body as RFIEmailRequest).requestType;
+    const requestType: RequestType = rawRequestType === undefined || rawRequestType === null ? "consult" : rawRequestType;
+    const source = sanitizeSource((body as RFIEmailRequest).source);
 
     // Input validation
     if (!isValidString(company, 100)) {
@@ -110,6 +121,12 @@ const handler = async (req: Request): Promise<Response> => {
         headers: { "Content-Type": "application/json", ...corsHeaders },
       });
     }
+    if (!isValidRequestType(requestType)) {
+      return new Response(JSON.stringify({ error: "Invalid requestType" }), {
+        status: 400,
+        headers: { "Content-Type": "application/json", ...corsHeaders },
+      });
+    }
     if (message && typeof message === "string" && message.length > 2000) {
       return new Response(JSON.stringify({ error: "Message too long" }), {
         status: 400,
@@ -122,7 +139,9 @@ const handler = async (req: Request): Promise<Response> => {
     const safeDepartment = htmlEncode(department.trim());
     const safeName = htmlEncode(name.trim());
     const safeEmail = htmlEncode(email.trim());
-    const safeInterests = interests.map(i => htmlEncode(i));
+    const isWhitepaper = requestType === "whitepaper";
+    const requestLabel = isWhitepaper ? "ホワイトペーパー" : "ご相談";
+    const safeSource = htmlEncode(source);
     const safeMessage = message ? htmlEncode(message.trim()).replace(/\n/g, '<br>') : '';
 
     console.log("Sending RFI email to:", email);
@@ -130,11 +149,11 @@ const handler = async (req: Request): Promise<Response> => {
     const userEmailResponse = await resend.emails.send({
       from: "Sprint Japan <noreply@sprintjapan.net>",
       to: [email.trim()],
-      subject: "資料請求を受け付けました - Sprint Japan",
+      subject: "【AIネイティブ経営塾】お問い合わせを受け付けました - SPRINT Japan",
       html: `
         <h2>${safeName}様</h2>
-        <p>この度は、スプリントジャパン株式会社にお問い合わせいただき、誠にありがとうございます。</p>
-        <p>以下の内容で資料請求を受け付けました。</p>
+        <p>この度は、AIネイティブ経営塾にお問い合わせいただき、誠にありがとうございます。</p>
+        <p>以下の内容で受け付けました。</p>
         
         <hr style="margin: 20px 0; border: none; border-top: 1px solid #eee;" />
         
@@ -143,13 +162,13 @@ const handler = async (req: Request): Promise<Response> => {
         <p><strong>部署・役職：</strong>${safeDepartment}</p>
         <p><strong>お名前：</strong>${safeName}</p>
         <p><strong>メールアドレス：</strong>${safeEmail}</p>
-        ${safeInterests.length > 0 ? `<p><strong>ご関心の内容：</strong>${safeInterests.join(", ")}</p>` : ''}
+        <p><strong>ご希望：</strong>${requestLabel}</p>
         ${safeMessage ? `<p><strong>メッセージ：</strong></p><p>${safeMessage}</p>` : ''}
         
         <hr style="margin: 20px 0; border: none; border-top: 1px solid #eee;" />
         
-        <p>担当者より1営業日以内にご連絡させていただきます。</p>
-        <p>今しばらくお待ちくださいますようお願い申し上げます。</p>
+        <p>担当者より1営業日以内にご連絡いたします。</p>
+        ${isWhitepaper ? `<p>ホワイトペーパーは、準備ができしだい担当者よりお送りします。</p>` : ''}
         
         <p style="margin-top: 30px;">
           スプリントジャパン株式会社<br>
@@ -163,14 +182,15 @@ const handler = async (req: Request): Promise<Response> => {
     const adminEmailResponse = await resend.emails.send({
       from: "Sprint Japan <noreply@sprintjapan.net>",
       to: ["kn@sprintjapan.net"],
-      subject: `【資料請求】${safeCompany} - ${safeName}様`,
+      subject: `【経営塾・${isWhitepaper ? "WP請求" : "ご相談"}】${safeCompany} - ${safeName}様`,
       html: `
-        <h2>新しい資料請求が届きました</h2>
+        <h2>AIネイティブ経営塾のお問い合わせが届きました</h2>
+        <p><strong>ご希望：</strong>${requestLabel}</p>
         <p><strong>会社名：</strong>${safeCompany}</p>
         <p><strong>部署・役職：</strong>${safeDepartment}</p>
         <p><strong>お名前：</strong>${safeName}</p>
         <p><strong>メールアドレス：</strong>${safeEmail}</p>
-        ${safeInterests.length > 0 ? `<p><strong>ご関心の内容：</strong>${safeInterests.join(", ")}</p>` : ''}
+        <p><strong>source：</strong>${safeSource || "（なし）"}</p>
         ${safeMessage ? `<p><strong>メッセージ：</strong></p><p>${safeMessage}</p>` : ''}
       `,
     });

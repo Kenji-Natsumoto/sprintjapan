@@ -19,6 +19,11 @@ export const GA_EVENTS = {
   wpLead: 'generate_lead',
   wpFileDownload: 'file_download',
   wpVideoStart: 'video_start',
+  // AIネイティブ経営塾（甲 /ai-native-keiei-juku・乙 /lp/ai-native-keiei-juku・/rfi）
+  // 名前・メールアドレス・会社名は決して送らない。
+  keiejukuCtaClick: 'keiei_juku_cta_click',
+  keiejukuNoteClick: 'keiei_juku_note_click',
+  keiejukuLead: 'keiei_juku_lead',
 } as const;
 
 export const GA_PLACEMENTS = {
@@ -32,6 +37,14 @@ export const GA_PLACEMENTS = {
   newsAiOpsBody: 'news_ai_ops_body',
   // ai_ops_news_click 用
   aiOpsService: 'ai_ops_service',
+  // keiei_juku_cta_click 用
+  keieiJukuKoHero: 'ko_hero',
+  keieiJukuKoFinal: 'ko_final',
+  keieiJukuKoWhitepaper: 'ko_whitepaper',
+  keieiJukuOtsuHero: 'otsu_hero',
+  keieiJukuOtsuSticky: 'otsu_sticky',
+  keieiJukuOtsuFinal: 'otsu_final',
+  keieiJukuOtsuWhitepaper: 'otsu_whitepaper',
 } as const;
 
 export type GaEventName = (typeof GA_EVENTS)[keyof typeof GA_EVENTS];

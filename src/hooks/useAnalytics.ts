@@ -183,3 +183,26 @@ export const trackWpFileDownload = (fileName: string, ctaId: string | null) => {
 export const trackWpVideoStart = (ctaId: string | null) => {
   sendGaEvent(GA_EVENTS.wpVideoStart, { video_title: 'limited', cta_id: ctaId || '(none)' });
 };
+
+/** 経営塾ページのボタンのクリック（甲 = ko、乙 = otsu） */
+export const trackKeieiJukuCtaClick = (
+  placement: 'ko_hero' | 'ko_final' | 'ko_whitepaper' | 'otsu_hero' | 'otsu_sticky' | 'otsu_final' | 'otsu_whitepaper',
+  pageVariant: 'ko' | 'otsu',
+  ctaType: 'consult' | 'whitepaper',
+) => {
+  sendGaEvent(GA_EVENTS.keiejukuCtaClick, { placement, page_variant: pageVariant, cta_type: ctaType });
+};
+
+/** 経営塾の関連記事カードから note へのクリック */
+export const trackKeieiJukuNoteClick = (pageVariant: 'ko' | 'otsu') => {
+  sendGaEvent(GA_EVENTS.keiejukuNoteClick, { page_variant: pageVariant });
+};
+
+/** 経営塾のお問い合わせ送信成功（名前・メールアドレス・会社名は決して送らない） */
+export const trackKeieiJukuLead = (
+  requestType: 'consult' | 'whitepaper',
+  formLocation: 'rfi' | 'lp',
+  source: string,
+) => {
+  sendGaEvent(GA_EVENTS.keiejukuLead, { request_type: requestType, form_location: formLocation, source });
+};
