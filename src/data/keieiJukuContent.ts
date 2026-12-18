@@ -1,4 +1,4 @@
-// 「AIネイティブ経営塾」の文面（甲 /ai-native-keiei-juku と 乙 /lp/ai-native-keiei-juku の共通の正本）。
+// 「AIネイティブ経営塾」の文面（甲 /ai-native-management-school と 乙 /lp/ai-native-management-school の共通の正本）。
 // 文面は決められたとおりに置く。足さない（価格・実績・事例・人名・数は書かない）。
 
 /** note の記事URL。公開されるまでは null（ボタンは押せない灰色になる）。 */

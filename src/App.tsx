@@ -33,7 +33,6 @@ import WhitepaperThanks from "./pages/whitepaper/WhitepaperThanks";
 import Privacy from "./pages/Privacy";
 import KeieiJuku from "./pages/KeieiJuku";
 import KeieiJukuLP from "./pages/KeieiJukuLP";
-import KeieiJukuSummaryCompare from "./pages/preview/KeieiJukuSummaryCompare";
 import NotFound from "./pages/NotFound";
 import ChatPopup from "./components/ChatPopup";
 import ScrollToTop from "./components/ScrollToTop";
@@ -107,9 +106,8 @@ const App = () => (
           <Route path="/ai-ops" element={<AiOps />} />
           <Route path="/ai-ops/" element={<AiOps />} />
           <Route path="/chat" element={<Chat />} />
-          <Route path="/ai-native-keiei-juku" element={<KeieiJuku />} />
-          <Route path="/lp/ai-native-keiei-juku" element={<KeieiJukuLP />} />
-          <Route path="/preview/keiei-juku-summary" element={<KeieiJukuSummaryCompare />} />
+          <Route path="/ai-native-management-school" element={<KeieiJuku />} />
+          <Route path="/lp/ai-native-management-school" element={<KeieiJukuLP />} />
           {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
           <Route path="*" element={<NotFound />} />
         </Routes>
