@@ -1,11 +1,6 @@
 import { useEffect, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { Check } from 'lucide-react';
-import { Button } from '@/components/ui/button';
-import { Input } from '@/components/ui/input';
-import { Label } from '@/components/ui/label';
-import { Textarea } from '@/components/ui/textarea';
-import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
 import { useToast } from '@/hooks/use-toast';
 import { supabase } from '@/integrations/supabase/client';
 import { trackFormSubmission, trackKeieiJukuLead } from '@/hooks/useAnalytics';
@@ -88,19 +83,19 @@ const KeieiJukuInquiryForm = ({ location, requestType: initialType = 'consult', 
   if (isSubmitted) {
     const Heading = location === 'rfi' ? 'h1' : 'h2';
     return (
-      <div className="glass-card p-8 md:p-12 text-center">
-        <div className="w-20 h-20 rounded-full bg-primary/20 flex items-center justify-center mx-auto mb-6 glow-primary">
-          <Check className="text-primary" size={40} />
+      <div className="kj-done">
+        <div className="kj-done-icon">
+          <Check size={36} aria-hidden="true" />
         </div>
-        <Heading className="text-2xl md:text-3xl font-bold mb-4">お問い合わせありがとうございます</Heading>
-        <p className="text-foreground/80 mb-8">
+        <Heading>お問い合わせありがとうございます</Heading>
+        <p>
           ご登録いただいたメールアドレスに確認のメールをお送りしました。
           <br />
           担当者より1営業日以内にご連絡いたします。
         </p>
-        <Button variant="hero" onClick={() => setSubmitted(false)}>
+        <button type="button" className="btn btn-primary" onClick={() => setSubmitted(false)}>
           フォームに戻る
-        </Button>
+        </button>
       </div>
     );
   }
@@ -112,17 +107,16 @@ const KeieiJukuInquiryForm = ({ location, requestType: initialType = 'consult', 
     type = 'text',
   ) => (
     <div>
-      <Label htmlFor={id(key)} className="text-base">
-        {label} <span className="text-destructive">*</span>
-      </Label>
-      <Input
+      <label htmlFor={id(key)}>
+        {label} <span className="kj-req">*</span>
+      </label>
+      <input
         id={id(key)}
         type={type}
         required
         aria-required="true"
         value={formData[key]}
         onChange={(e) => setFormData({ ...formData, [key]: e.target.value })}
-        className="mt-2"
         placeholder={placeholder}
       />
     </div>
@@ -130,27 +124,25 @@ const KeieiJukuInquiryForm = ({ location, requestType: initialType = 'consult', 
 
   return (
     <>
-      <form onSubmit={handleSubmit} className="glass-card p-6 md:p-8 space-y-6">
+      <form onSubmit={handleSubmit} className="kj-form">
         <fieldset>
-          <legend className="text-base font-medium mb-3">
-            ご希望 <span className="text-destructive">*</span>
+          <legend>
+            ご希望 <span className="kj-req">*</span>
           </legend>
-          <RadioGroup
-            value={requestType}
-            onValueChange={(v) => setRequestType(v as KeieiJukuRequestType)}
-            required
-            aria-required="true"
-            className="space-y-1"
-          >
-            {REQUEST_OPTIONS.map((opt) => (
-              <div key={opt.value} className="flex items-center space-x-2">
-                <RadioGroupItem value={opt.value} id={id(`type-${opt.value}`)} />
-                <Label htmlFor={id(`type-${opt.value}`)} className="cursor-pointer text-sm font-medium">
-                  {opt.label}
-                </Label>
-              </div>
-            ))}
-          </RadioGroup>
+          {REQUEST_OPTIONS.map((opt) => (
+            <label key={opt.value} htmlFor={id(`type-${opt.value}`)} className="kj-radio">
+              <input
+                type="radio"
+                id={id(`type-${opt.value}`)}
+                name={id('type')}
+                value={opt.value}
+                required
+                checked={requestType === opt.value}
+                onChange={() => setRequestType(opt.value)}
+              />
+              {opt.label}
+            </label>
+          ))}
         </fieldset>
 
         {field('company', '会社名', '例：株式会社〇〇')}
@@ -159,27 +151,22 @@ const KeieiJukuInquiryForm = ({ location, requestType: initialType = 'consult', 
         {field('email', 'メールアドレス', 'example@company.co.jp', 'email')}
 
         <div>
-          <Label htmlFor={id('message')} className="text-base">
-            ご要望・メッセージ（任意）
-          </Label>
-          <Textarea
+          <label htmlFor={id('message')}>ご要望・メッセージ（任意）</label>
+          <textarea
             id={id('message')}
             value={formData.message}
             maxLength={2000}
             onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-            className="mt-2 min-h-32"
             placeholder="例：御社の今の課題、目指す姿など"
           />
         </div>
 
-        <div className="pt-2">
-          <Button type="submit" variant="hero" size="lg" className="w-full" disabled={isSubmitting}>
-            {isSubmitting ? '送信中...' : '送信する'}
-          </Button>
-        </div>
+        <button type="submit" className="btn btn-primary kj-block" disabled={isSubmitting}>
+          {isSubmitting ? '送信中...' : '送信する'}
+        </button>
       </form>
 
-      <p className="text-sm text-muted-foreground text-center mt-8">
+      <p className="kj-privacy">
         ご入力いただいた情報は、ご連絡と資料のお届けのみに使用いたします。
         <br />
         個人情報の取り扱いについては、当社プライバシーポリシーに準じます。

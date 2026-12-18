@@ -106,7 +106,7 @@ const App = () => (
           <Route path="/ai-ops" element={<AiOps />} />
           <Route path="/ai-ops/" element={<AiOps />} />
           <Route path="/chat" element={<Chat />} />
-          <Route path="/ai-native-management-school" element={<KeieiJuku />} />
+          <Route path="/service/ai-native-management-school" element={<KeieiJuku />} />
           <Route path="/lp/ai-native-management-school" element={<KeieiJukuLP />} />
           {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
           <Route path="*" element={<NotFound />} />

@@ -1,7 +1,7 @@
 import { useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import logo from '@/assets/spj-logo.png';
-import { Button } from '@/components/ui/button';
+import { useSjTheme } from '@/components/SjShell';
 import KeieiJukuSections from '@/components/KeieiJukuSections';
 import KeieiJukuStoryCard from '@/components/KeieiJukuStoryCard';
 import KeieiJukuInquiryForm from '@/components/KeieiJukuInquiryForm';
@@ -14,6 +14,9 @@ import {
   KeieiJukuRequestType,
 } from '@/data/keieiJukuContent';
 import { trackKeieiJukuCtaClick } from '@/hooks/useAnalytics';
+import '@/styles/sj-shell.css';
+import '@/styles/sj-services.css';
+import '@/styles/sj-keiei-juku.css';
 
 // 乙：1枚で問い合わせまで運ぶLP（グローバルナビなし・ページ内フォーム・noindex）
 const KeieiJukuLP = () => {
@@ -21,6 +24,8 @@ const KeieiJukuLP = () => {
   const formRef = useRef<HTMLElement>(null);
   const [formType, setFormType] = useState<{ type: KeieiJukuRequestType; nonce: number }>({ type: 'consult', nonce: 0 });
 
+  // 切替ボタンは置かないが、サイト共通のテーマ（既定はダーク）に従う
+  useSjTheme();
   useKeieiJukuHead(keieiJukuMeta.title, keieiJukuMeta.description, true);
 
   /** ページ内フォームへ運ぶ。type を渡したときだけ「ご希望」を切り替える。 */
@@ -31,73 +36,73 @@ const KeieiJukuLP = () => {
   };
 
   return (
-    <div className="min-h-screen pb-20 md:pb-0">
-      <header className="border-b border-border">
-        <div className="container mx-auto px-4 h-14 flex items-center">
+    <div className="sj-page kj-lp">
+      <header>
+        <div className="nav-wrap nav">
           <Link to="/" aria-label="SPRINT Japan トップへ">
-            <img src={logo} alt="スプリントジャパン株式会社" className="h-7" />
+            <img src={logo} alt="スプリントジャパン株式会社" />
           </Link>
         </div>
       </header>
 
-      <main>
-        <section className="py-16 md:py-24">
-          <div className="container mx-auto px-4 max-w-4xl text-center animate-fade-in">
-            <h1 className="text-[1.6rem] sm:text-4xl md:text-5xl font-bold mb-6 leading-tight">{hero.heading}</h1>
-            <p className="text-lg text-foreground/80 leading-relaxed mb-8">{hero.lead}</p>
-            <Button variant="hero" size="lg" onClick={() => goToForm('otsu_hero', 'consult', true)}>
-              {hero.button}
-            </Button>
+      <main className="sj-native">
+        <div className="phero">
+          <div className="wrap">
+            <h1>{hero.heading}</h1>
+            <p className="kj-hero-lead">{hero.lead}</p>
+            <div className="kj-hero-cta">
+              <button type="button" className="btn btn-primary" onClick={() => goToForm('otsu_hero', 'consult', true)}>
+                {hero.button}
+              </button>
+            </div>
           </div>
-        </section>
+        </div>
 
         <KeieiJukuSections />
         <KeieiJukuStoryCard variant="otsu" />
 
-        <section className="py-12 md:py-16">
-          <div className="container mx-auto px-4 max-w-3xl">
-            <div className="glass-card-strong p-8 md:p-12 text-center">
-              <p className="text-xl md:text-2xl font-bold mb-6">{finalCta.body}</p>
-              <Button variant="hero" size="lg" onClick={() => goToForm('otsu_final', 'consult', false)}>
-                {finalCta.button}
-              </Button>
-            </div>
+        <section className="sj-contact">
+          <div className="wrap">
+            <p className="kj-cta-body">{finalCta.body}</p>
+            <button type="button" className="btn btn-primary" onClick={() => goToForm('otsu_final', 'consult', false)}>
+              {finalCta.button}
+            </button>
           </div>
         </section>
 
-        <section className="py-12 md:py-16">
-          <div className="container mx-auto px-4 max-w-3xl text-center">
-            <h2 className="text-2xl md:text-3xl font-bold mb-4">{whitepaper.heading}</h2>
-            <p className="text-foreground/80 leading-relaxed mb-8">{whitepaper.body}</p>
-            <Button variant="outline" size="lg" onClick={() => goToForm('otsu_whitepaper', 'whitepaper', true)}>
+        <section className="sj-contact">
+          <div className="wrap">
+            <h2>{whitepaper.heading}</h2>
+            <p>{whitepaper.body}</p>
+            <button type="button" className="btn kj-btn-ghost" onClick={() => goToForm('otsu_whitepaper', 'whitepaper', true)}>
               {whitepaper.button}
-            </Button>
+            </button>
           </div>
         </section>
 
-        <section ref={formRef} id="inquiry" className="py-12 md:py-16 scroll-mt-4">
-          <div className="container mx-auto px-4 max-w-3xl">
-            <div className="text-center mb-10">
-              <h2 className="text-2xl md:text-3xl font-bold mb-4">{keieiJukuRfiMeta.heading}</h2>
-              <p className="text-foreground/80">{keieiJukuRfiMeta.lead}</p>
+        <section ref={formRef} id="inquiry" className="kj-sec kj-inquiry">
+          <div className="wrap kj-narrow">
+            <div className="sec-head">
+              <h2>{keieiJukuRfiMeta.heading}</h2>
             </div>
+            <p className="kj-text">{keieiJukuRfiMeta.lead}</p>
             <KeieiJukuInquiryForm location="lp" requestType={formType.type} requestTypeNonce={formType.nonce} />
           </div>
         </section>
+
+        {/* スマホだけ：画面下の固定ボタン */}
+        <div className="kj-sticky">
+          <button type="button" className="btn btn-primary kj-block" onClick={() => goToForm('otsu_sticky', 'consult', true)}>
+            {sticky}
+          </button>
+        </div>
       </main>
 
-      <footer className="border-t border-border py-6">
-        <div className="container mx-auto px-4 text-center">
-          <small className="text-muted-foreground">© 2026 Sprint Japan. All rights reserved.</small>
+      <footer className="kj-lp-footer">
+        <div className="wrap">
+          <small>© 2026 Sprint Japan. All rights reserved.</small>
         </div>
       </footer>
-
-      {/* スマホだけ：画面下の固定ボタン（右下のチャットのアイコンと重ならないよう右を空ける） */}
-      <div className="md:hidden fixed bottom-0 inset-x-0 z-40 bg-background/95 backdrop-blur border-t border-border p-3 pr-20">
-        <Button variant="hero" size="lg" className="w-full" onClick={() => goToForm('otsu_sticky', 'consult', true)}>
-          {sticky}
-        </Button>
-      </div>
     </div>
   );
 };

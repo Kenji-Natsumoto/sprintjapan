@@ -1,10 +1,10 @@
 import { useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
-import Navigation from '@/components/Navigation';
-import Footer from '@/components/Footer';
+import SjShell from '@/components/SjShell';
 import KeieiJukuInquiryForm from '@/components/KeieiJukuInquiryForm';
 import { useKeieiJukuHead } from '@/components/keieiJukuHead';
 import { keieiJukuRfiMeta } from '@/data/keieiJukuContent';
+import '@/styles/sj-keiei-juku.css';
 
 // AIネイティブ経営塾 専用のお問い合わせ・資料請求ページ
 const RFI = () => {
@@ -15,24 +15,24 @@ const RFI = () => {
   useKeieiJukuHead(keieiJukuRfiMeta.title, keieiJukuRfiMeta.lead);
 
   return (
-    <div className="min-h-screen">
-      <Navigation />
-
-      <div className="pt-[100px] pb-24">
-        <div className="container mx-auto px-4 max-w-3xl">
-          {!submitted && (
-            <div className="text-center mb-12 animate-fade-in">
-              <h1 className="text-3xl md:text-5xl font-bold mb-6">{keieiJukuRfiMeta.heading}</h1>
-              <p className="text-foreground/80">{keieiJukuRfiMeta.lead}</p>
+    <SjShell>
+      <main className="sj-native">
+        {!submitted && (
+          <div className="phero">
+            <div className="wrap kj-narrow">
+              <h1>{keieiJukuRfiMeta.heading}</h1>
+              <p className="kj-hero-lead">{keieiJukuRfiMeta.lead}</p>
             </div>
-          )}
+          </div>
+        )}
 
-          <KeieiJukuInquiryForm location="rfi" requestType={requestType} onSubmittedChange={setSubmitted} />
-        </div>
-      </div>
-
-      <Footer />
-    </div>
+        <section className="kj-sec">
+          <div className="wrap kj-narrow">
+            <KeieiJukuInquiryForm location="rfi" requestType={requestType} onSubmittedChange={setSubmitted} />
+          </div>
+        </section>
+      </main>
+    </SjShell>
   );
 };
 

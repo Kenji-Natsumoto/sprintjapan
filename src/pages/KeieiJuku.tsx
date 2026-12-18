@@ -1,75 +1,68 @@
 import { Link } from 'react-router-dom';
-import Navigation from '@/components/Navigation';
-import Footer from '@/components/Footer';
-import { Button } from '@/components/ui/button';
+import SjShell from '@/components/SjShell';
 import KeieiJukuSections from '@/components/KeieiJukuSections';
 import KeieiJukuStoryCard from '@/components/KeieiJukuStoryCard';
 import { useKeieiJukuHead } from '@/components/keieiJukuHead';
 import { keieiJuku, keieiJukuMeta, keieiJukuRfiHref } from '@/data/keieiJukuContent';
 import { trackKeieiJukuCtaClick } from '@/hooks/useAnalytics';
+import '@/styles/sj-services.css';
+import '@/styles/sj-keiei-juku.css';
 
-// 甲：既存サイトの1ページ（Navigation と Footer あり）
+// 甲：サービスページ（新ヘッダー・新フッターあり）
 const KeieiJuku = () => {
   const { hero, finalCta, whitepaper } = keieiJuku;
   useKeieiJukuHead(keieiJukuMeta.title, keieiJukuMeta.description);
 
   return (
-    <div className="min-h-screen">
-      <Navigation />
-
-      <main className="pt-[100px] pb-12">
-        <section className="py-12 md:py-20">
-          <div className="container mx-auto px-4 max-w-4xl text-center animate-fade-in">
-            <h1 className="text-[1.6rem] sm:text-4xl md:text-5xl font-bold mb-6 leading-tight">{hero.heading}</h1>
-            <p className="text-lg text-foreground/80 leading-relaxed mb-8">{hero.lead}</p>
-            <Button variant="hero" size="lg" asChild>
+    <SjShell>
+      <main className="sj-native">
+        <div className="phero">
+          <div className="wrap">
+            <h1>{hero.heading}</h1>
+            <p className="kj-hero-lead">{hero.lead}</p>
+            <div className="kj-hero-cta">
               <Link
                 to={keieiJukuRfiHref('consult', 'ko_hero')}
+                className="btn btn-primary"
                 onClick={() => trackKeieiJukuCtaClick('ko_hero', 'ko', 'consult')}
               >
                 {hero.button}
               </Link>
-            </Button>
+            </div>
           </div>
-        </section>
+        </div>
 
         <KeieiJukuSections />
         <KeieiJukuStoryCard variant="ko" />
 
-        <section className="py-12 md:py-16">
-          <div className="container mx-auto px-4 max-w-3xl">
-            <div className="glass-card-strong p-8 md:p-12 text-center">
-              <p className="text-xl md:text-2xl font-bold mb-6">{finalCta.body}</p>
-              <Button variant="hero" size="lg" asChild>
-                <Link
-                  to={keieiJukuRfiHref('consult', 'ko_final')}
-                  onClick={() => trackKeieiJukuCtaClick('ko_final', 'ko', 'consult')}
-                >
-                  {finalCta.button}
-                </Link>
-              </Button>
-            </div>
+        <section className="sj-contact">
+          <div className="wrap">
+            <p className="kj-cta-body">{finalCta.body}</p>
+            <Link
+              to={keieiJukuRfiHref('consult', 'ko_final')}
+              className="btn btn-primary"
+              onClick={() => trackKeieiJukuCtaClick('ko_final', 'ko', 'consult')}
+            >
+              {finalCta.button}
+            </Link>
           </div>
         </section>
 
-        <section className="py-12 md:py-16">
-          <div className="container mx-auto px-4 max-w-3xl text-center">
-            <h2 className="text-2xl md:text-3xl font-bold mb-4">{whitepaper.heading}</h2>
-            <p className="text-foreground/80 leading-relaxed mb-8">{whitepaper.body}</p>
-            <Button variant="outline" size="lg" asChild>
-              <Link
-                to={keieiJukuRfiHref('whitepaper', 'ko_whitepaper')}
-                onClick={() => trackKeieiJukuCtaClick('ko_whitepaper', 'ko', 'whitepaper')}
-              >
-                {whitepaper.button}
-              </Link>
-            </Button>
+        <section className="sj-contact">
+          <div className="wrap">
+            <h2>{whitepaper.heading}</h2>
+            <p>{whitepaper.body}</p>
+            <Link
+              to={keieiJukuRfiHref('whitepaper', 'ko_whitepaper')}
+              className="btn kj-btn-ghost"
+              onClick={() => trackKeieiJukuCtaClick('ko_whitepaper', 'ko', 'whitepaper')}
+            >
+              {whitepaper.button}
+            </Link>
           </div>
         </section>
       </main>
-
-      <Footer />
-    </div>
+    </SjShell>
   );
 };
 

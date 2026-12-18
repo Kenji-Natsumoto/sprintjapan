@@ -1,0 +1,89 @@
+/* AIネイティブ経営塾（サービスページ・LP・/rfi）— sj-shell.css のトークンだけを使う */
+.sj-page .sj-native .kj-hero-lead{margin-top:16px; color:var(--muted); font-size:16px; line-height:1.9; max-width:720px}
+.sj-page .sj-native .kj-hero-cta{margin-top:32px}
+
+/* buttons */
+.sj-page .sj-native button.btn{border:0; cursor:pointer; font-family:inherit; line-height:inherit}
+.sj-page .sj-native .btn.kj-btn-ghost{background:transparent; color:var(--text); border:1px solid var(--line)}
+.sj-page .sj-native .btn.kj-btn-ghost:hover{border-color:var(--accent)}
+.sj-page .sj-native .btn.kj-btn-off{background:var(--line); color:var(--muted); cursor:not-allowed}
+.sj-page .sj-native .btn.kj-block{display:block; width:100%; text-align:center}
+.sj-page .sj-native .btn:disabled{opacity:.6; cursor:not-allowed}
+.sj-page .sj-native .btn.kj-btn-off:disabled{opacity:1}
+.sj-page .sj-native .btn:focus-visible{outline:2px solid var(--accent-text); outline-offset:2px}
+
+/* sections */
+.sj-page .sj-native .kj-sec{padding:64px 0}
+.sj-page .sj-native .kj-sec .sec-head{margin-bottom:28px}
+.sj-page .sj-native .kj-text{color:var(--muted); max-width:760px; margin-bottom:28px}
+.sj-page .sj-native .kj-note{flex:none; font-size:12px; line-height:1.8; color:var(--muted); max-width:760px; margin-top:24px}
+.sj-page .sj-native .kj-foot{color:var(--muted); margin-top:24px}
+.sj-page .sj-native .kj-grid{display:grid; gap:20px; list-style:none}
+.sj-page .sj-native .kj-grid-2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.sj-page .sj-native .kj-grid-3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.sj-page .sj-native .kj-narrow{max-width:760px}
+.sj-page .sj-native .wrap.kj-narrow{max-width:808px}
+
+/* cards（.svc-card の上に載せる） */
+.sj-page .sj-native .svc-card h3{font-size:18px}
+.sj-page .sj-native .svc-card.kj-row{flex-direction:row; align-items:flex-start; font-size:15px; line-height:1.8}
+.sj-page .sj-native .kj-row svg,.sj-page .sj-native .kj-list svg{flex-shrink:0; margin-top:5px; color:var(--accent-text)}
+.sj-page .sj-native .kj-list svg.kj-x{color:var(--muted)}
+.sj-page .sj-native .kj-list{list-style:none; display:flex; flex-direction:column; gap:12px}
+.sj-page .sj-native .kj-list li{display:flex; gap:12px; font-size:15px; line-height:1.8}
+.sj-page .sj-native .kj-quote{color:var(--text); font-size:15.5px; line-height:1.9}
+.sj-page .sj-native .kj-story .btn{align-self:flex-start; margin-top:8px}
+.sj-page .sj-native .kj-story .kj-note{margin-top:0}
+
+/* faq */
+.sj-page .sj-native .kj-faq{max-width:760px; padding:0 28px; border:1px solid var(--line); border-radius:14px; background:var(--bg-card)}
+.sj-page .sj-native .kj-faq details{border-bottom:1px solid var(--line)}
+.sj-page .sj-native .kj-faq details:last-child{border-bottom:none}
+.sj-page .sj-native .kj-faq summary{display:flex; justify-content:space-between; gap:16px; padding:20px 0; cursor:pointer;
+  list-style:none; font-size:15.5px; font-weight:600; line-height:1.7}
+.sj-page .sj-native .kj-faq summary::-webkit-details-marker{display:none}
+.sj-page .sj-native .kj-faq summary::after{content:"+"; flex-shrink:0; color:var(--accent-text); font-weight:400}
+.sj-page .sj-native .kj-faq details[open] summary::after{content:"−"}
+.sj-page .sj-native .kj-faq summary:focus-visible{outline:2px solid var(--accent-text); outline-offset:2px}
+.sj-page .sj-native .kj-faq p{color:var(--muted); font-size:15px; padding-bottom:20px}
+
+/* cta */
+.sj-page .sj-native .sj-contact .kj-cta-body{color:var(--text); font-size:clamp(21px,3vw,30px); font-weight:700; line-height:1.45}
+
+/* form */
+.sj-page .sj-native .kj-form{display:flex; flex-direction:column; gap:24px; padding:28px; border:1px solid var(--line);
+  border-radius:14px; background:var(--bg-card)}
+.sj-page .sj-native .kj-form fieldset{border:0}
+.sj-page .sj-native .kj-form legend,.sj-page .sj-native .kj-form label{display:block; font-size:15px; font-weight:600; margin-bottom:8px}
+.sj-page .sj-native .kj-req{color:var(--accent-text)}
+.sj-page .sj-native .kj-form input[type="text"],.sj-page .sj-native .kj-form input[type="email"],.sj-page .sj-native .kj-form textarea{
+  display:block; width:100%; padding:12px 14px; border:1px solid var(--line); border-radius:8px;
+  background:var(--bg); color:var(--text); font-family:inherit; font-size:16px; line-height:1.6}
+.sj-page .sj-native .kj-form textarea{min-height:128px; resize:vertical}
+.sj-page .sj-native .kj-form input::placeholder,.sj-page .sj-native .kj-form textarea::placeholder{color:var(--muted); opacity:.7}
+.sj-page .sj-native .kj-form input:focus,.sj-page .sj-native .kj-form textarea:focus{outline:none; border-color:var(--accent);
+  box-shadow:0 0 0 3px var(--hero-glow)}
+.sj-page .sj-native .kj-form label.kj-radio{display:flex; align-items:center; gap:10px; font-weight:400; cursor:pointer; margin-bottom:6px}
+.sj-page .sj-native .kj-form input[type="radio"]{width:16px; height:16px; accent-color:var(--accent)}
+.sj-page .sj-native .kj-privacy{font-size:13px; line-height:1.8; color:var(--muted); text-align:center; margin-top:28px}
+.sj-page .sj-native .kj-done{text-align:center; padding:48px 28px; border:1px solid var(--line); border-radius:14px; background:var(--bg-card)}
+.sj-page .sj-native .kj-done-icon{display:flex; align-items:center; justify-content:center; width:72px; height:72px; margin:0 auto 24px;
+  border-radius:50%; background:rgba(46,73,255,.18); color:var(--accent-text)}
+.sj-page .sj-native .kj-done h1,.sj-page .sj-native .kj-done h2{font-size:clamp(21px,3vw,30px); margin-bottom:16px}
+.sj-page .sj-native .kj-done p{color:var(--muted); margin-bottom:32px}
+
+/* LP（グローバルナビなし） */
+.sj-page .sj-native .kj-inquiry{scroll-margin-top:72px}
+.sj-page footer.kj-lp-footer .wrap{justify-content:center}
+.sj-page .sj-native .kj-sticky{display:none}
+
+@media (max-width:768px){
+  .sj-page .sj-native .kj-sec{padding:44px 0}
+  .sj-page .sj-native .kj-grid-2,.sj-page .sj-native .kj-grid-3{grid-template-columns:1fr; gap:14px}
+  .sj-page .sj-native .kj-faq{padding:0 20px}
+  .sj-page .sj-native .kj-form{padding:22px}
+  .sj-page.kj-lp{padding-bottom:76px}
+  /* 右下のチャットのアイコンと重ならないよう右を空ける */
+  .sj-page .sj-native .kj-sticky{display:block; position:fixed; left:0; right:0; bottom:0; z-index:40; padding:12px 80px 12px 12px;
+    background:var(--header-bg); backdrop-filter:blur(8px); border-top:1px solid var(--line)}
+}
