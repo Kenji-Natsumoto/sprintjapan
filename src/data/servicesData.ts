@@ -25,14 +25,14 @@ export const services: ServiceItem[] = [
     linkLabel: 'トップページで詳しく見る',
   },
   {
-    id: 'coaching',
-    navLabel: '経営者向けAIコーチング',
-    name: '経営者向けAIコーチング',
-    navSub: '適応能力と成長支援',
-    en: 'Executive AI Coaching',
-    description: '経営者ご本人が、事業を動かすAIチームを持てるよう、1対1で伴走します。',
-    to: '/#services',
-    linkLabel: 'トップページで詳しく見る',
+    id: 'keiei-lab',
+    navLabel: 'AIネイティブ経営ラボ',
+    name: 'AIネイティブ経営ラボ',
+    navSub: 'すべての会社に、AI経営チームを。',
+    en: 'AI-Native Management Lab',
+    description: '従業員10人以下の会社の経営者と幹部が、AIを使って自社の課題を自分たちで解いていけるようになるための場です。',
+    to: '/service/ai-native-management-lab',
+    linkLabel: 'AIネイティブ経営ラボを見る',
   },
   {
     id: 'education',
@@ -59,5 +59,5 @@ export const services: ServiceItem[] = [
 
 export const servicesMeta = {
   title: 'サービス｜スプリントジャパン株式会社',
-  description: 'スプリントジャパンのサービス一覧。企業のAI実装（FDE）、経営者向けAIコーチング、AI実践コミュニティ、アプリのAI運用保守を提供しています。',
+  description: 'スプリントジャパンのサービス一覧。企業のAI実装（FDE）、AIネイティブ経営ラボ、AI実践コミュニティ、アプリのAI運用保守を提供しています。',
 };

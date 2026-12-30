@@ -201,6 +201,18 @@ html[data-theme="light"] .sj-home .nav img{filter:invert(1)}
   .sj-home .aiops-band-cta{grid-column:1; grid-row:auto; margin-top:8px}
 }
 
+/* S2c AIネイティブ経営ラボの入口（既存トークンのみ使用） */
+.sj-home .keiei-lab{padding:72px 0 0}
+.sj-home .keiei-lab-card{background:var(--bg-card); border:1px solid var(--line); border-left:3px solid var(--accent); border-radius:12px; padding:40px 44px}
+.sj-home .keiei-lab-card .label{margin-bottom:14px}
+.sj-home .keiei-lab-card h2{font-size:clamp(22px,3vw,32px); color:var(--text); margin-bottom:16px}
+.sj-home .keiei-lab-card p{color:var(--muted); max-width:760px; margin-bottom:28px}
+@media (max-width:768px){
+  .sj-home .keiei-lab{padding:48px 0 0}
+  .sj-home .keiei-lab-card{padding:28px 22px}
+  .sj-home .keiei-lab-card .btn{display:block; text-align:center; padding:14px 16px}
+}
+
 /* S5 signity */
 .sj-home .signity{background:var(--panel); border-top:1px solid var(--line); border-bottom:1px solid var(--line)}
 .sj-home .signity h2{font-size:clamp(22px,3vw,32px); margin-bottom:24px; color:var(--panel-text)}

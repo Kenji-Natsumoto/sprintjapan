@@ -5,7 +5,7 @@ import logo from '@/assets/spj-logo.png';
 import SjNav from '@/components/SjNav';
 import { insightsData, InsightStatus } from '@/data/insightsData';
 import { aiOpsHomeBanner, AI_OPS_PATH } from '@/data/aiOpsData';
-import { trackAiOpsClick } from '@/hooks/useAnalytics';
+import { trackAiOpsClick, trackEvent } from '@/hooks/useAnalytics';
 import { GA_PLACEMENTS } from '@/lib/gaEvents';
 import './home.css';
 
@@ -112,6 +112,23 @@ const Home = () => {
           </Link>
         </div>
       </div>
+
+      <section className="keiei-lab">
+        <div className="wrap">
+          <div className="keiei-lab-card">
+            <span className="label">AIネイティブ経営ラボ</span>
+            <h2>すべての会社に、AI経営チームを。</h2>
+            <p>従業員10人以下の会社の経営者と幹部が、AIを使って自社の課題を自分たちで解いていけるようになるための場です。1回120分までの講義、オンラインの黙々会（月1〜2回）、会社向けの現場訪問で伴走します。</p>
+            <Link
+              to="/service/ai-native-management-lab"
+              className="btn btn-primary"
+              onClick={() => trackEvent({ category: 'navigation', action: 'home_keiei_lab_click', label: 'home_keiei_lab_block' })}
+            >
+              AIネイティブ経営ラボを見る
+            </Link>
+          </div>
+        </div>
+      </section>
 
       <section>
         <div className="wrap">
