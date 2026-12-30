@@ -6,7 +6,7 @@ import { useKeieiJukuHead } from '@/components/keieiJukuHead';
 import { keieiJukuRfiMeta } from '@/data/keieiJukuContent';
 import '@/styles/sj-keiei-juku.css';
 
-// AIネイティブ経営塾 専用のお問い合わせ・資料請求ページ
+// AIネイティブ経営ラボ 専用のお問い合わせ・資料請求ページ
 const RFI = () => {
   const [searchParams] = useSearchParams();
   const [submitted, setSubmitted] = useState(false);
