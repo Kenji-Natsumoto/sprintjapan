@@ -19,7 +19,7 @@ export const GA_EVENTS = {
   wpLead: 'generate_lead',
   wpFileDownload: 'file_download',
   wpVideoStart: 'video_start',
-  // AIネイティブ経営塾（甲 /service/ai-native-management-school・乙 /lp/ai-native-management-school・/rfi）
+  // AIネイティブ経営ラボ（甲 /service/ai-native-management-lab・乙 /lp/ai-native-management-lab・/rfi）
   // 名前・メールアドレス・会社名は決して送らない。
   keiejukuCtaClick: 'keiei_juku_cta_click',
   keiejukuNoteClick: 'keiei_juku_note_click',

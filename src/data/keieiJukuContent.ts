@@ -1,4 +1,4 @@
-// 「AIネイティブ経営ラボ」の文面（甲 /service/ai-native-management-school と 乙 /lp/ai-native-management-school の共通の正本）。
+// 「AIネイティブ経営ラボ」の文面（甲 /service/ai-native-management-lab と 乙 /lp/ai-native-management-lab の共通の正本）。
 // 文面は決められたとおりに置く。足さない（価格・実績・事例・人名・数は書かない）。
 
 /** note の記事URL。公開されるまでは null（ボタンは押せない灰色になる）。 */
@@ -15,7 +15,7 @@ export type KeieiJukuPlacement =
   | 'otsu_final'
   | 'otsu_whitepaper';
 
-export const KEIEI_JUKU_INTEREST = 'AIネイティブ経営塾';
+export const KEIEI_JUKU_INTEREST = 'AIネイティブ経営ラボ';
 
 /** source（URL の from）に使える文字：英数字・_・- だけ、40文字まで。合わなければ空文字。 */
 export const sanitizeKeieiJukuSource = (v: string | null | undefined): string =>

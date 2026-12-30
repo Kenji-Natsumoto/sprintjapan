@@ -12,7 +12,7 @@ const Section = ({ heading, children }: { heading: string; children: React.React
   </section>
 );
 
-/** 甲・乙に共通の本文セクション（「こんな経営者のための塾です」〜「よくある質問」）。 */
+/** 甲・乙に共通の本文セクション（「こんな経営者のためのラボです」〜「よくある質問」）。 */
 const KeieiJukuSections = () => {
   const { audience, goals, process, learning, scope, why, faq } = keieiJuku;
 

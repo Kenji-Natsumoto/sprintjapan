@@ -106,8 +106,15 @@ const App = () => (
           <Route path="/ai-ops" element={<AiOps />} />
           <Route path="/ai-ops/" element={<AiOps />} />
           <Route path="/chat" element={<Chat />} />
-          <Route path="/service/ai-native-management-school" element={<KeieiJuku />} />
-          <Route path="/lp/ai-native-management-school" element={<KeieiJukuLP />} />
+          {/* AIネイティブ経営ラボ。旧URLは末尾スラッシュも含めて新URLへ転送する。 */}
+          <Route path="/service/ai-native-management-lab" element={<KeieiJuku />} />
+          <Route path="/lp/ai-native-management-lab" element={<KeieiJukuLP />} />
+          <Route path="/service/ai-native-management-school" element={<Navigate to="/service/ai-native-management-lab" replace />} />
+          <Route path="/service/ai-native-management-school/" element={<Navigate to="/service/ai-native-management-lab" replace />} />
+          <Route path="/lp/ai-native-management-school" element={<Navigate to="/lp/ai-native-management-lab" replace />} />
+          <Route path="/lp/ai-native-management-school/" element={<Navigate to="/lp/ai-native-management-lab" replace />} />
+          <Route path="/ai-native-management-school" element={<Navigate to="/service/ai-native-management-lab" replace />} />
+          <Route path="/ai-native-management-school/" element={<Navigate to="/service/ai-native-management-lab" replace />} />
           {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
           <Route path="*" element={<NotFound />} />
         </Routes>

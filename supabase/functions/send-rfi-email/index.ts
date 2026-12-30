@@ -37,8 +37,8 @@ function isValidString(str: unknown, maxLength: number): boolean {
 }
 
 function isValidInterests(interests: unknown): interests is string[] {
-  // /rfi は経営塾専用。画面は常に ['AIネイティブ経営塾'] を送る（空配列も通す）。
-  const allowedInterests = ["AIネイティブ経営塾"];
+  // /rfi は経営ラボ専用。画面は常に ['AIネイティブ経営ラボ'] を送る（空配列も通す）。
+  const allowedInterests = ["AIネイティブ経営ラボ", "AIネイティブ経営塾"];
   return Array.isArray(interests) && interests.every(i => allowedInterests.includes(i));
 }
 
@@ -149,10 +149,10 @@ const handler = async (req: Request): Promise<Response> => {
     const userEmailResponse = await resend.emails.send({
       from: "Sprint Japan <noreply@sprintjapan.net>",
       to: [email.trim()],
-      subject: "【AIネイティブ経営塾】お問い合わせを受け付けました - SPRINT Japan",
+      subject: "【AIネイティブ経営ラボ】お問い合わせを受け付けました - SPRINT Japan",
       html: `
         <h2>${safeName}様</h2>
-        <p>この度は、AIネイティブ経営塾にお問い合わせいただき、誠にありがとうございます。</p>
+        <p>この度は、AIネイティブ経営ラボにお問い合わせいただき、誠にありがとうございます。</p>
         <p>以下の内容で受け付けました。</p>
         
         <hr style="margin: 20px 0; border: none; border-top: 1px solid #eee;" />
@@ -182,9 +182,9 @@ const handler = async (req: Request): Promise<Response> => {
     const adminEmailResponse = await resend.emails.send({
       from: "Sprint Japan <noreply@sprintjapan.net>",
       to: ["kn@sprintjapan.net"],
-      subject: `【経営塾・${isWhitepaper ? "WP請求" : "ご相談"}】${safeCompany} - ${safeName}様`,
+      subject: `【経営ラボ・${isWhitepaper ? "WP請求" : "ご相談"}】${safeCompany} - ${safeName}様`,
       html: `
-        <h2>AIネイティブ経営塾のお問い合わせが届きました</h2>
+        <h2>AIネイティブ経営ラボのお問い合わせが届きました</h2>
         <p><strong>ご希望：</strong>${requestLabel}</p>
         <p><strong>会社名：</strong>${safeCompany}</p>
         <p><strong>部署・役職：</strong>${safeDepartment}</p>
