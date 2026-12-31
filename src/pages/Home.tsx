@@ -173,12 +173,12 @@ const Home = () => {
               </dl>
             </div>
             <div className="card">
-              <span className="no">02 / Executive AI Coaching</span>
-              <h3>経営者向けAIコーチング</h3>
-              <p>経営者本人が「事業を動かすAIチーム」を持てるようになる、1対1の伴走。会社全体へ広げる前の、最初の一歩をここから始めます。</p>
+              <span className="no">02 / AI-Native Management Lab</span>
+              <h3>AIネイティブ経営ラボ</h3>
+              <p>従業員10人以下の会社の経営者と幹部が、AIを使って自社の課題を自分たちで解いていけるようになるための場です。</p>
               <dl>
-                <div><dt>対象</dt><dd>経営者個人</dd></div>
-                <div><dt>形</dt><dd>1対1・月次伴走</dd></div>
+                <div><dt>対象</dt><dd>従業員10人以下の会社の経営者と幹部</dd></div>
+                <div><dt>形</dt><dd>講義・オンラインの黙々会・現場訪問</dd></div>
               </dl>
             </div>
             <div className="card">

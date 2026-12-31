@@ -181,9 +181,9 @@ const ProfileNatsumoto = () => {
                 <p>経営と現場のあいだに入り込み、業務にAIエージェントを組み込みます。課題の定義から実装・運用・改善まで並走します。</p>
               </div>
               <div>
-                <span className="no">02 / Executive AI Coaching</span>
-                <h3>経営者向けAIコーチング</h3>
-                <p>経営者本人が「事業を動かすAIチーム」を持てるようになるまで、1対1で伴走します。</p>
+                <span className="no">02 / AI-Native Management Lab</span>
+                <h3>AIネイティブ経営ラボ</h3>
+                <p>従業員10人以下の会社の経営者と幹部が、AIを使って自社の課題を自分たちで解いていけるようになるための場です。</p>
               </div>
               <div>
                 <span className="no">03 / AI Education</span>
@@ -339,7 +339,7 @@ const ProfileNatsumoto = () => {
         <section className="contact">
           <div className="wrap">
             <h2>まずは、いまの経営課題を<br />お聞かせください。</h2>
-            <p>企業のAI実装（FDE）、経営者向けAIコーチング、AI実践コミュニティに関するご相談を承っています。ご紹介・情報交換からのご連絡も歓迎です。</p>
+            <p>企業のAI実装（FDE）、AIネイティブ経営ラボ、AI実践コミュニティに関するご相談を承っています。ご紹介・情報交換からのご連絡も歓迎です。</p>
             <Link to="/contact" className="btn btn-primary">お問い合わせ</Link>
           </div>
         </section>
