@@ -233,7 +233,6 @@ const ProfileNatsumoto = () => {
                   <li>USEN-ALMEX<span>AI活用コンサルティング</span></li>
                   <li>湯川塾<span>AIセミナー・分科会</span></li>
                 </ul>
-                <p className="more">このほか、経営者向けAIコーチングで伴走中</p>
               </div>
             </div>
           </div>
