@@ -268,25 +268,56 @@ html[data-theme="light"] .sj-home #services .cards .card:has(.svc-link:focus-vis
 .sj-home .insight{border-top:1px solid var(--line)}
 .sj-home .insight-lead{color:var(--muted); font-size:16px; line-height:1.8; max-width:720px; margin-bottom:40px}
 .sj-home .insight-cards{display:flex; flex-direction:column; gap:24px; max-width:720px}
-.sj-home .insight-card{position:relative; background:var(--bg-card); border:1px solid var(--line); border-radius:12px; padding:28px 32px; transition:transform .2s ease, box-shadow .2s ease}
-.sj-home .insight-card:hover{transform:translateY(-2px); box-shadow:0 12px 32px rgba(0,0,0,.14)}
+.sj-home .insight-card{position:relative; background:var(--bg-card); border:1px solid var(--line); border-radius:12px; padding:28px 32px}
 .sj-home .insight-card .status-badge{position:absolute; top:20px; right:20px; display:inline-flex; align-items:center; padding:6px 12px; border-radius:999px; font-size:11px; font-weight:700; letter-spacing:.02em}
 .sj-home .insight-card .status-badge.badge-primary{background:var(--accent); color:#fff}
 .sj-home .insight-card .status-badge.badge-locked{border:1px solid color-mix(in srgb, var(--accent) 40%, transparent); color:var(--accent-text)}
 .sj-home .insight-card .status-badge.badge-muted{background:var(--line); color:var(--muted)}
 .sj-home .insight-card .index{font-family:ui-monospace,"SF Mono",Menlo,monospace; font-size:20px; font-weight:700; color:var(--accent); margin-bottom:8px}
 .sj-home .insight-card h3{font-size:clamp(18px,2vw,20px); font-weight:700; line-height:1.35; margin-bottom:6px; padding-right:90px}
-.sj-home .insight-card h3 a{color:var(--text)}
-.sj-home .insight-card h3 a:hover{color:var(--accent)}
+.sj-home .insight-card h3{color:var(--text)}
 .sj-home .insight-card .subtitle{font-size:14px; color:var(--muted); margin-bottom:12px; line-height:1.6}
 .sj-home .insight-card .excerpt{font-size:14px; color:var(--muted); line-height:1.7; margin-bottom:20px}
 .sj-home .insight-card .card-foot{display:flex; flex-wrap:wrap; align-items:center; gap:16px}
 .sj-home .insight-card .read-link{display:inline-flex; align-items:center; gap:6px; color:var(--accent-text); font-size:14px; font-weight:600}
-.sj-home .insight-card .read-link:hover{opacity:.8}
+.sj-home .insight-card .read-link:hover{text-decoration:underline}
 .sj-home .insight-card .read-link svg{width:16px; height:16px}
 .sj-home .insight-card .meta{font-size:13px; color:var(--muted)}
 .sj-home .insight .links{margin-top:40px}
 .sj-home .insight .links .btn{margin-right:0}
+
+/* トップの全記事カードだけ：サービスカードと同じ通常表示・点灯・単一リンク */
+.sj-home #insight .insight-cards .insight-card{
+  cursor:pointer; border-color:var(--line); background:var(--bg-card);
+  box-shadow:none; transform:none; outline:none;
+  transition:border-color .2s ease, background-color .2s ease, box-shadow .2s ease;
+}
+.sj-home #insight .insight-card .read-link{position:static; border-radius:inherit}
+.sj-home #insight .insight-card .read-link::after{
+  content:""; position:absolute; inset:0; border-radius:inherit; z-index:1;
+}
+.sj-home #insight .insight-cards .insight-card:hover,
+.sj-home #insight .insight-cards .insight-card:has(.read-link:focus-visible){
+  border-color:var(--sj-indigo-400);
+  background:color-mix(in srgb, var(--sj-indigo-400) 15%, var(--bg-card));
+  box-shadow:0 0 20px color-mix(in srgb, var(--sj-indigo-400) 16%, transparent);
+}
+.sj-home #insight .insight-cards .insight-card:has(.read-link:focus-visible){
+  outline:2px solid var(--sj-indigo-400); outline-offset:4px;
+}
+.sj-home #insight .insight-card .read-link:focus-visible{outline:none}
+html[data-theme="light"] .sj-home #insight .insight-cards .insight-card:hover,
+html[data-theme="light"] .sj-home #insight .insight-cards .insight-card:has(.read-link:focus-visible){
+  border-color:var(--sj-indigo-500);
+  background:color-mix(in srgb, var(--sj-indigo-500) 6%, var(--bg-card));
+  box-shadow:0 0 20px color-mix(in srgb, var(--sj-indigo-500) 10%, transparent);
+}
+html[data-theme="light"] .sj-home #insight .insight-cards .insight-card:has(.read-link:focus-visible){
+  outline-color:var(--sj-indigo-500);
+}
+@media (prefers-reduced-motion:reduce){
+  .sj-home #insight .insight-cards .insight-card{transition:none}
+}
 
 /* S7 contact */
 .sj-home .contact{text-align:center; border-top:1px solid var(--line)}

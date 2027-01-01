@@ -12,6 +12,7 @@ export const GA_EVENTS = {
   contactClick: 'contact_click',
   aiOpsClick: 'aiops_link_click',
   homeServiceCardClick: 'home_service_card_click',
+  homeInsightCardClick: 'home_insight_card_click',
   // 任意の補助計測（必須ではない）
   aiOpsNewsClick: 'ai_ops_news_click',
   aiOpsFaqOpen: 'ai_ops_faq_open',

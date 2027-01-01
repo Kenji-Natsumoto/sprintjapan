@@ -234,13 +234,11 @@ const Home = () => {
                   {item.status}
                 </span>
                 <p className="index">{String(n + 1).padStart(2, '0')}</p>
-                <h3>
-                  <Link to={item.path}>{item.title}</Link>
-                </h3>
+                <h3>{item.title}</h3>
                 <p className="subtitle">{item.subtitle}</p>
                 <p className="excerpt">{item.excerpt}</p>
                 <div className="card-foot">
-                  <Link to={item.path} className="read-link">
+                  <Link to={item.path} className="read-link" onClick={() => trackEvent({ category: 'navigation', action: GA_EVENTS.homeInsightCardClick, label: item.id })}>
                     <FileText size={16} aria-hidden="true" />
                     論文を読む →
                   </Link>
