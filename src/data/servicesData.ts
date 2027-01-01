@@ -40,7 +40,7 @@ export const services: ServiceItem[] = [
     name: 'アプリのAI運用保守',
     navSub: '効果的な次世代運用保守',
     en: 'AI Ops',
-    description: 'AIで作ったアプリを、公開後も安心して使い続けられるよう、AIと人の分担で保守します。',
+    description: 'AIで作ったアプリを、公開後も安心して使い続けられるよう、AIと人の分担で保守します。当社の累計35個（稼働22・停止13）のアプリもこの形で守っています。',
     to: '/ai-ops',
     linkLabel: '保守の仕組みを見る',
     featured: true,
