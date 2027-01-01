@@ -5,8 +5,9 @@ import logo from '@/assets/spj-logo.png';
 import SjNav from '@/components/SjNav';
 import { insightsData, InsightStatus } from '@/data/insightsData';
 import { aiOpsHomeBanner, AI_OPS_PATH } from '@/data/aiOpsData';
+import { services } from '@/data/servicesData';
 import { trackAiOpsClick, trackEvent } from '@/hooks/useAnalytics';
-import { GA_PLACEMENTS } from '@/lib/gaEvents';
+import { GA_EVENTS, GA_PLACEMENTS } from '@/lib/gaEvents';
 import './home.css';
 
 const THEME_KEY = 'sj-theme';
@@ -171,6 +172,9 @@ const Home = () => {
                 <div><dt>対象</dt><dd>従業員10人以下の会社の経営者と幹部</dd></div>
                 <div><dt>形</dt><dd>講義・オンラインの黙々会・現場訪問</dd></div>
               </dl>
+              <Link to={services[0].to} className="svc-link" onClick={() => trackEvent({ category: 'navigation', action: GA_EVENTS.homeServiceCardClick, label: services[0].name })}>
+                {services[0].linkLabel} <span aria-hidden="true">→</span>
+              </Link>
             </div>
             <div className="card">
               <span className="no">02 / AI Education &amp; Community</span>
@@ -180,6 +184,9 @@ const Home = () => {
                 <div><dt>対象</dt><dd>経営とAIを学びたい方</dd></div>
                 <div><dt>形</dt><dd>分科会・コミュニティ</dd></div>
               </dl>
+              <Link to={services[1].to} className="svc-link" onClick={() => trackEvent({ category: 'navigation', action: GA_EVENTS.homeServiceCardClick, label: services[1].name })}>
+                {services[1].linkLabel} <span aria-hidden="true">→</span>
+              </Link>
             </div>
             <div className="card">
               <span className="no">03 / AI Ops</span>
@@ -189,6 +196,9 @@ const Home = () => {
                 <div><dt>対象</dt><dd>AIで作ったアプリや業務ツール</dd></div>
                 <div><dt>形</dt><dd>AIと人の分担</dd></div>
               </dl>
+              <Link to={services[2].to} className="svc-link" onClick={() => trackEvent({ category: 'navigation', action: GA_EVENTS.homeServiceCardClick, label: services[2].name })}>
+                {services[2].linkLabel} <span aria-hidden="true">→</span>
+              </Link>
             </div>
           </div>
         </div>

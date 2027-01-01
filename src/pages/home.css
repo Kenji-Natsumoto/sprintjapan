@@ -187,6 +187,42 @@ html[data-theme="light"] .sj-home .nav img{filter:invert(1)}
 .sj-home .card dt{color:var(--muted); min-width:3.5em}
 .sj-home .card dd{color:var(--text)}
 
+/* トップの3枚だけ：/services と同じ単一リンクのクリック領域拡張 */
+.sj-home #services .cards .card{
+  position:relative; cursor:pointer;
+  transition:border-color .2s ease, background-color .2s ease, box-shadow .2s ease;
+}
+.sj-home #services .card .svc-link{
+  position:static; border-radius:inherit; margin-top:24px;
+  color:var(--accent-text); font-size:14px; font-weight:600;
+}
+.sj-home #services .card .svc-link::after{
+  content:""; position:absolute; inset:0; border-radius:inherit;
+}
+.sj-home #services .card .svc-link:hover{text-decoration:underline}
+.sj-home #services .cards .card:hover,
+.sj-home #services .cards .card:has(.svc-link:focus-visible){
+  border-color:var(--sj-indigo-400);
+  background:color-mix(in srgb, var(--sj-indigo-400) 15%, var(--bg-card));
+  box-shadow:0 0 20px color-mix(in srgb, var(--sj-indigo-400) 16%, transparent);
+}
+.sj-home #services .cards .card:has(.svc-link:focus-visible){
+  outline:2px solid var(--sj-indigo-400); outline-offset:4px;
+}
+.sj-home #services .card .svc-link:focus-visible{outline:none}
+html[data-theme="light"] .sj-home #services .cards .card:hover,
+html[data-theme="light"] .sj-home #services .cards .card:has(.svc-link:focus-visible){
+  border-color:var(--sj-indigo-500);
+  background:color-mix(in srgb, var(--sj-indigo-500) 6%, var(--bg-card));
+  box-shadow:0 0 20px color-mix(in srgb, var(--sj-indigo-500) 10%, transparent);
+}
+html[data-theme="light"] .sj-home #services .cards .card:has(.svc-link:focus-visible){
+  outline-color:var(--sj-indigo-500);
+}
+@media (prefers-reduced-motion:reduce){
+  .sj-home #services .cards .card{transition:none}
+}
+
 /* S2b /ai-ops 入口の帯 */
 .sj-home .aiops-band{background:var(--panel); border-bottom:1px solid var(--line)}
 .sj-home .aiops-band-link{display:grid; grid-template-columns:1fr auto; column-gap:32px; align-items:center; padding:28px 0; color:var(--panel-text)}
