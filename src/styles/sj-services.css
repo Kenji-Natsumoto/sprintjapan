@@ -4,6 +4,7 @@
 .sj-page .sj-native .svc-cards{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:20px}
 .sj-page .sj-native .svc-card{display:flex; flex-direction:column; gap:12px; padding:28px; border:1px solid var(--line);
   border-radius:14px; background:var(--bg-card); scroll-margin-top:80px}
+.sj-page .sj-native .svc-card#ai-ops{grid-column:1 / -1}
 .sj-page .sj-native .svc-card.is-featured{border-color:var(--accent);
   background:linear-gradient(135deg, rgba(46,73,255,.18), rgba(46,73,255,.04))}
 .sj-page .sj-native .svc-no{font-size:11.5px; letter-spacing:.08em; color:var(--accent-text); text-transform:uppercase}

@@ -51,7 +51,7 @@
 .sj-page .sj-aiops p.body b{color:var(--text)}
 .sj-page .sj-aiops .clients .news-link a{color:var(--panel-link); font-weight:600}
 .sj-page .sj-aiops .clients .news-link a:hover{text-decoration:underline}
-.sj-page .sj-aiops .svc-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:24px}
+.sj-page .sj-aiops .svc-grid{display:grid; grid-template-columns:repeat(2,1fr); gap:24px}
 .sj-page .sj-aiops .svc h3{font-size:17px; margin-bottom:8px}
 .sj-page .sj-aiops .svc p{font-size:14px}
 

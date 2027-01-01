@@ -53,7 +53,7 @@ const career = [
   { time: '2019年', org: 'スプリントジャパン設立', desc: '上場企業12社をはじめ60組織以上で研修およびファシリテーター養成を展開' },
   { time: '2024年〜', org: 'AI専門家として始動', desc: '企業コンサルテーションおよびAI駆動開発の現場指揮を開始' },
   { time: '2025年〜', org: 'バイブコーディング特化', desc: 'バイブコーディングとAIエージェントに専門性を特化' },
-  { time: '2026年〜', org: 'AIネイティブカンパニー経営を実践', desc: 'スプリントジャパンをFDE（Forward Deployed Engineering）企業へ転換', now: true },
+  { time: '2026年〜', org: 'AIネイティブカンパニー経営を実践', desc: 'スプリントジャパンをAIネイティブカンパニーへ転換', now: true },
 ];
 
 const socials = [
@@ -176,19 +176,19 @@ const ProfileNatsumoto = () => {
             </div>
             <div className="svc">
               <div>
-                <span className="no">01 / Enterprise AI FDE</span>
-                <h3>企業のAI実装（FDE）</h3>
-                <p>経営と現場のあいだに入り込み、業務にAIエージェントを組み込みます。課題の定義から実装・運用・改善まで並走します。</p>
-              </div>
-              <div>
-                <span className="no">02 / AI-Native Management Lab</span>
+                <span className="no">01 / AI-Native Management Lab</span>
                 <h3>AIネイティブ経営ラボ</h3>
                 <p>従業員10人以下の会社の経営者と幹部が、AIを使って自社の課題を自分たちで解いていけるようになるための場です。</p>
               </div>
               <div>
-                <span className="no">03 / AI Education</span>
+                <span className="no">02 / AI Education</span>
                 <h3>AI実践コミュニティ</h3>
                 <p>湯川塾分科会をはじめ、経営とAIの実践知を学び合う場を運営しています。</p>
+              </div>
+              <div>
+                <span className="no">03 / AI Ops</span>
+                <h3>アプリのAI運用保守</h3>
+                <p>AIで作ったアプリを、公開後も安心して使い続けられるよう、AIと人の分担で保守します。</p>
               </div>
             </div>
           </div>
@@ -338,7 +338,7 @@ const ProfileNatsumoto = () => {
         <section className="contact">
           <div className="wrap">
             <h2>まずは、いまの経営課題を<br />お聞かせください。</h2>
-            <p>企業のAI実装（FDE）、AIネイティブ経営ラボ、AI実践コミュニティに関するご相談を承っています。ご紹介・情報交換からのご連絡も歓迎です。</p>
+            <p>AIネイティブ経営ラボ、AI実践コミュニティに関するご相談を承っています。ご紹介・情報交換からのご連絡も歓迎です。</p>
             <Link to="/contact" className="btn btn-primary">お問い合わせ</Link>
           </div>
         </section>

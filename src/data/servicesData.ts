@@ -15,16 +15,6 @@ export const SERVICES_PATH = '/services';
 
 export const services: ServiceItem[] = [
   {
-    id: 'fde',
-    navLabel: '企業のAI実装（FDE）',
-    name: '企業のAI実装（FDE）',
-    navSub: '短期間で成果につなげる伴走支援',
-    en: 'Enterprise AI FDE',
-    description: '経営と現場のあいだに入り、業務にAIを組み込むところから運用・改善まで、同じチームで伴走します。',
-    to: '/#services',
-    linkLabel: 'トップページで詳しく見る',
-  },
-  {
     id: 'keiei-lab',
     navLabel: 'AIネイティブ経営ラボ',
     name: 'AIネイティブ経営ラボ',
@@ -50,7 +40,7 @@ export const services: ServiceItem[] = [
     name: 'アプリのAI運用保守',
     navSub: '効果的な次世代運用保守',
     en: 'AI Ops',
-    description: 'AIで作ったアプリを、公開後も安心して使い続けられるよう、AIと人の分担で保守します。当社の累計35個（稼働22・停止13）のアプリもこの形で守っています。',
+    description: 'AIで作ったアプリを、公開後も安心して使い続けられるよう、AIと人の分担で保守します。',
     to: '/ai-ops',
     linkLabel: '保守の仕組みを見る',
     featured: true,
@@ -59,5 +49,5 @@ export const services: ServiceItem[] = [
 
 export const servicesMeta = {
   title: 'サービス｜スプリントジャパン株式会社',
-  description: 'スプリントジャパンのサービス一覧。企業のAI実装（FDE）、AIネイティブ経営ラボ、AI実践コミュニティ、アプリのAI運用保守を提供しています。',
+  description: 'スプリントジャパンのサービス一覧。AIネイティブ経営ラボ、AI実践コミュニティ、アプリのAI運用保守を提供しています。',
 };

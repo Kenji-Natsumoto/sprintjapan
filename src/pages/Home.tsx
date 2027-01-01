@@ -64,7 +64,7 @@ const Home = () => {
       <div className="hero">
         <div className="wrap hero-layout">
           <div className="hero-copy">
-            <span className="label">AI-Native Company / Forward Deployed Engineering</span>
+            <span className="label">AI-Native Management Lab / Forward Deployed Engineering</span>
             <h1>経営に、答えが出せるAIを。<br />現場に、自動で動くAIを。</h1>
             <p>
               SPRINT Japanのできることは、AIの「導入」ではありません。経営の判断と現場の業務をAIエージェント群によって直結し、期待以上のアウトカムを実現させることです。
@@ -164,16 +164,7 @@ const Home = () => {
           </div>
           <div className="cards">
             <div className="card">
-              <span className="no">01 / Enterprise AI FDE</span>
-              <h3>企業のAI実装（FDE）</h3>
-              <p>経営と現場のあいだに入り込み、業務にAIエージェントを組み込む伴走型エンジニアリング。課題の定義から実装・運用・改善まで、同じチームが並走します。</p>
-              <dl>
-                <div><dt>対象</dt><dd>企業（チームでAIを使いたい会社）</dd></div>
-                <div><dt>形</dt><dd>現場伴走・月額</dd></div>
-              </dl>
-            </div>
-            <div className="card">
-              <span className="no">02 / AI-Native Management Lab</span>
+              <span className="no">01 / AI-Native Management Lab</span>
               <h3>AIネイティブ経営ラボ</h3>
               <p>従業員10人以下の会社の経営者と幹部が、AIを使って自社の課題を自分たちで解いていけるようになるための場です。</p>
               <dl>
@@ -182,12 +173,21 @@ const Home = () => {
               </dl>
             </div>
             <div className="card">
-              <span className="no">03 / AI Education &amp; Community</span>
+              <span className="no">02 / AI Education &amp; Community</span>
               <h3>AI実践コミュニティ</h3>
               <p>湯川塾分科会をはじめ、経営とAIの実践知を学び合う場を運営しています。学びから実装へつながる入口です。</p>
               <dl>
                 <div><dt>対象</dt><dd>経営とAIを学びたい方</dd></div>
                 <div><dt>形</dt><dd>分科会・コミュニティ</dd></div>
+              </dl>
+            </div>
+            <div className="card">
+              <span className="no">03 / AI Ops</span>
+              <h3>アプリのAI運用保守</h3>
+              <p>AIで作ったアプリを、公開後も安心して使い続けられるよう、AIと人の分担で保守します。</p>
+              <dl>
+                <div><dt>対象</dt><dd>AIで作ったアプリや業務ツール</dd></div>
+                <div><dt>形</dt><dd>AIと人の分担</dd></div>
               </dl>
             </div>
           </div>

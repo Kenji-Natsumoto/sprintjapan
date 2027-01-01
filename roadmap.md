@@ -1,4 +1,6 @@
 # Current tasks
 
-- [x] Move the management school service page to /service/ai-native-management-school and restyle it, the LP and /rfi to the new site design.
-- [x] Verify typecheck, build, repository searches and the three pages in the browser.
+- [x] 指定のサービスカード・説明文・メニューを下書き内だけで3サービスへ更新する。
+- [x] /services#fde の旧リンク対応とPC・スマホの列数を調整する。
+- [x] 型チェック、npm run build、ブラウザで旧リンク・メニュー・対象ページを確認する。
+- 本番公開・mainへの反映・下書き受け入れは行わない。

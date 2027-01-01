@@ -1,11 +1,36 @@
 import { useEffect } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
 import SjShell from '@/components/SjShell';
 import { services, servicesMeta } from '@/data/servicesData';
 import { SITE_DEFAULT_DESCRIPTION, SITE_DEFAULT_TITLE } from '@/data/siteMeta';
 import '@/styles/sj-services.css';
 
 const Services = () => {
+  const location = useLocation();
+  const navigate = useNavigate();
+
+  // 旧リンクは履歴を増やさず置換する。ネイティブのハッシュ変更も対象。
+  useEffect(() => {
+    const replaceLegacyHash = () => {
+      if (window.location.hash !== '#fde') return;
+      navigate(
+        { pathname: location.pathname, search: window.location.search, hash: '#keiei-lab' },
+        { replace: true },
+      );
+    };
+    replaceLegacyHash();
+    window.addEventListener('hashchange', replaceLegacyHash);
+    return () => window.removeEventListener('hashchange', replaceLegacyHash);
+  }, [location.pathname, location.hash, navigate]);
+
+  useEffect(() => {
+    if (location.hash !== '#keiei-lab') return;
+    const frame = window.requestAnimationFrame(() => {
+      document.getElementById('keiei-lab')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+    return () => window.cancelAnimationFrame(frame);
+  }, [location.hash]);
+
   useEffect(() => {
     document.title = servicesMeta.title;
     const desc = document.querySelector('meta[name="description"]');
@@ -23,7 +48,7 @@ const Services = () => {
           <div className="wrap">
             <span className="label">Services</span>
             <h1>サービス</h1>
-            <p className="svc-lead">経営の判断と現場の業務にAIを実装するために、いま4つのことを提供しています。</p>
+            <p className="svc-lead">経営の判断と現場の業務にAIを実装するために、いま3つのことを提供しています。</p>
           </div>
         </div>
 
