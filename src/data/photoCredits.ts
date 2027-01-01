@@ -1,7 +1,7 @@
 import homeKeieiLab from '@/assets/photos/home-keiei-lab-block.webp';
 import serviceKeieiLab from '@/assets/photos/service-keiei-lab.webp';
 import serviceCommunity from '@/assets/photos/service-community.webp';
-import serviceAiOps from '@/assets/photos/service-ai-ops.webp';
+import serviceAiOps from '@/assets/news-2026-hybrid-ops.png';
 import homeSignity from '@/assets/photos/home-signity.webp';
 import homeInsightAce from '@/assets/photos/home-insight-ace.webp';
 
@@ -46,11 +46,11 @@ export const photoCredits = {
     replaceWithKenjiPhoto: true, replaceNote: '健司さんのコミュニティ・勉強会の写真',
   },
   'service-ai-ops': {
-    slotId: 'service-ai-ops', file: 'src/assets/photos/service-ai-ops.webp', src: serviceAiOps,
+    slotId: 'service-ai-ops', file: 'src/assets/news-2026-hybrid-ops.png', src: serviceAiOps,
     location: 'トップ・サービス一覧 / アプリのAI運用保守',
     sourceUrl: 'https://sprintjapan.net/news/ai-human-hybrid-ops-service',
-    license: '自社ニュース画像のトリミング',
-    alt: 'AIと人による運用保守のSlack状態監視の画面イメージ', width: 960, height: 600,
+    license: '自社ニュース画像（元画像をそのまま使用）',
+    alt: 'AIアプリのAI／人間ハイブリッド運用保守サービスの開始を知らせるニュース画像', width: 1200, height: 630,
     replaceWithKenjiPhoto: false, replaceNote: '差し替え不要',
   },
   'home-signity': {
