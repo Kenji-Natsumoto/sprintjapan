@@ -8,6 +8,8 @@ export interface ServiceItem {
   description: string; // 何をするか（1行）
   to: string;
   linkLabel: string;
+  photoSlotId: 'service-keiei-lab' | 'service-community' | 'service-ai-ops';
+  audience: string;
 }
 
 export const SERVICES_PATH = '/services';
@@ -15,6 +17,8 @@ export const SERVICES_PATH = '/services';
 export const services: ServiceItem[] = [
   {
     id: 'keiei-lab',
+    photoSlotId: 'service-keiei-lab',
+    audience: '従業員10人以下の経営者・幹部',
     navLabel: 'AIネイティブ経営ラボ',
     name: 'AIネイティブ経営ラボ',
     navSub: 'すべての会社に、AI経営チームを。',
@@ -25,6 +29,8 @@ export const services: ServiceItem[] = [
   },
   {
     id: 'education',
+    photoSlotId: 'service-community',
+    audience: '経営とAIを学びたい方',
     navLabel: 'AI実践コミュニティ',
     name: 'AI実践コミュニティ',
     navSub: '仲間を作って高め合う場',
@@ -35,6 +41,8 @@ export const services: ServiceItem[] = [
   },
   {
     id: 'ai-ops',
+    photoSlotId: 'service-ai-ops',
+    audience: 'AIで作ったアプリや業務ツール',
     navLabel: 'アプリのAI運用保守',
     name: 'アプリのAI運用保守',
     navSub: '効果的な次世代運用保守',

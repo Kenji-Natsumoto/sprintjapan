@@ -183,7 +183,7 @@ const ProfileNatsumoto = () => {
               <div>
                 <span className="no">02 / AI Education</span>
                 <h3>AI実践コミュニティ</h3>
-                <p>湯川塾分科会をはじめ、経営とAIの実践知を学び合う場を運営しています。</p>
+                <p>経営とAIの実践知を学び合う場を運営しています。</p>
               </div>
               <div>
                 <span className="no">03 / AI Ops</span>

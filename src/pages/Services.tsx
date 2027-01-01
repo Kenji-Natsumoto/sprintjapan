@@ -2,6 +2,7 @@ import { useEffect } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import SjShell from '@/components/SjShell';
 import { services, servicesMeta } from '@/data/servicesData';
+import { photoCredits } from '@/data/photoCredits';
 import { SITE_DEFAULT_DESCRIPTION, SITE_DEFAULT_TITLE } from '@/data/siteMeta';
 import '@/styles/sj-services.css';
 
@@ -55,19 +56,28 @@ const Services = () => {
         <section className="svc-list">
           <div className="wrap">
             <div className="svc-cards">
-              {services.map((s, i) => (
+              {services.map((s, i) => {
+                const photo = photoCredits[s.photoSlotId];
+                return (
                 <article key={s.id} id={s.id} className="svc-card">
+                  <div className="svc-photo">
+                    <img src={photo.src} alt={photo.alt} width={photo.width} height={photo.height} loading="lazy" decoding="async" />
+                  </div>
+                  <div className="svc-body">
                   <span className="svc-no">
                     {String(i + 1).padStart(2, '0')} / {s.en}
                   </span>
                   <h2>{s.name}</h2>
                   {s.navSub && <p className="svc-sub">{s.navSub}</p>}
+                  <span className="svc-audience">対象：{s.audience}</span>
                   <p>{s.description}</p>
                   <Link to={s.to} className="svc-link">
                     {s.linkLabel} <span aria-hidden="true">→</span>
                   </Link>
+                  </div>
                 </article>
-              ))}
+                );
+              })}
             </div>
           </div>
         </section>
