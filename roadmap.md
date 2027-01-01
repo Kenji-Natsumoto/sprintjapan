@@ -1,4 +1,4 @@
 # Current tasks
 
-- [x] Move the management school service page to /service/ai-native-management-school and restyle it, the LP and /rfi to the new site design.
-- [x] Verify typecheck, build, repository searches and the three pages in the browser.
+- [x] Restore matching 8:5 service images on the top page and /services; use three columns on desktop and one on mobile.
+- [x] Verify both pages at 1440px and 390px; keep delivery limited to a draft-only commit without publishing or merging.
