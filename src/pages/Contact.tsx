@@ -9,6 +9,7 @@ import { supabase } from '@/integrations/supabase/client';
 import SjShell from '@/components/SjShell';
 import { z } from 'zod';
 import { trackFormSubmission } from '@/hooks/useAnalytics';
+import '@/styles/sj-contact.css';
 
 const contactSchema = z.object({
   company: z.string().trim().min(1, { message: "会社名を入力してください" }).max(100, { message: "会社名は100文字以内で入力してください" }),
@@ -91,57 +92,59 @@ const Contact = () => {
   if (isSubmitted) {
     return (
       <SjShell>
-        <div className="pt-16 pb-24">
-          <div className="container mx-auto px-4 max-w-2xl">
-            <div className="glass-card p-12 text-center">
-              <div className="w-20 h-20 rounded-full bg-primary/20 flex items-center justify-center mx-auto mb-6 glow-primary">
-                <Check className="text-primary" size={40} />
-              </div>
-              <h1 className="text-3xl font-bold mb-4">お問い合わせありがとうございます</h1>
-              <p className="text-foreground/80 mb-8">
-                ご登録いただいたメールアドレスに自動返信メールをお送りしました。<br />
-                担当者より1営業日以内にご連絡させていただきます。
-              </p>
-              <div className="space-y-4">
-                <p className="text-sm text-muted-foreground">
-                  お急ぎの場合は、以下のお問い合わせ先までご連絡ください。
+        <div className="sj-native sj-contact sj-contact-success">
+          <div className="phero">
+            <div className="wrap contact-wrap">
+              <div className="contact-card contact-success-card">
+                <div className="contact-success-icon">
+                  <Check className="contact-check" size={40} />
+                </div>
+                <h1 className="contact-success-title">お問い合わせありがとうございます</h1>
+                <p className="contact-success-copy">
+                  ご登録いただいたメールアドレスに自動返信メールをお送りしました。<br />
+                  担当者より1営業日以内にご連絡させていただきます。
                 </p>
-                <Button variant="hero" onClick={() => setIsSubmitted(false)}>
-                  フォームに戻る
-                </Button>
+                <div className="contact-success-actions">
+                  <p className="contact-note">
+                    お急ぎの場合は、以下のお問い合わせ先までご連絡ください。
+                  </p>
+                  <Button className="contact-button contact-back" variant="hero" onClick={() => setIsSubmitted(false)}>
+                    フォームに戻る
+                  </Button>
+                </div>
               </div>
             </div>
           </div>
         </div>
-    </SjShell>
+      </SjShell>
     );
   }
 
   return (
     <SjShell>
-      <div id="top" className="pt-16 pb-24 scroll-mt-0">
-        <div className="container mx-auto px-4 max-w-3xl">
-          {/* Header Section */}
-          <div className="text-center mb-12 animate-fade-in">
-            <h1 className="text-4xl md:text-5xl font-bold mb-6">
-              お問い合わせ
-            </h1>
-            <div className="flex items-center justify-center gap-2 mb-4">
-              <Mail className="w-5 h-5 text-primary flex-shrink-0" />
-              <p className="text-xl text-primary font-semibold">
+      <div id="top" className="sj-native sj-contact">
+        {/* Header Section */}
+        <div className="phero">
+          <div className="wrap">
+            <div className="label contact-kicker">
+              <Mail className="contact-mail" />
+              <p className="contact-kicker-text">
                 お気軽にお問い合わせください
               </p>
             </div>
-            <p className="text-foreground/80">
+            <h1>お問い合わせ</h1>
+            <p className="contact-lead">
               お気軽にお問い合わせください。ご紹介・情報交換からのご連絡も歓迎です。担当者より1営業日以内にご連絡いたします。
             </p>
           </div>
+        </div>
 
+        <div className="wrap contact-wrap contact-form-area">
           {/* Form */}
-          <form onSubmit={handleSubmit} className="glass-card p-8 space-y-6">
+          <form onSubmit={handleSubmit} className="contact-card contact-form">
             <div>
-              <Label htmlFor="company" className="text-base">
-                会社名 <span className="text-destructive">*</span>
+              <Label htmlFor="company" className="contact-label">
+                会社名 <span className="contact-required">*</span>
               </Label>
               <Input
                 id="company"
@@ -150,17 +153,17 @@ const Contact = () => {
                 aria-required="true"
                 value={formData.company}
                 onChange={(e) => setFormData({ ...formData, company: e.target.value })}
-                className="mt-2"
+                className="contact-input"
                 placeholder="例：株式会社〇〇"
               />
               {errors.company && (
-                <p className="text-sm text-destructive mt-1">{errors.company}</p>
+                <p className="contact-error">{errors.company}</p>
               )}
             </div>
 
             <div>
-              <Label htmlFor="department" className="text-base">
-                部署・役職 <span className="text-destructive">*</span>
+              <Label htmlFor="department" className="contact-label">
+                部署・役職 <span className="contact-required">*</span>
               </Label>
               <Input
                 id="department"
@@ -169,17 +172,17 @@ const Contact = () => {
                 aria-required="true"
                 value={formData.department}
                 onChange={(e) => setFormData({ ...formData, department: e.target.value })}
-                className="mt-2"
+                className="contact-input"
                 placeholder="例：事業開発部 部長"
               />
               {errors.department && (
-                <p className="text-sm text-destructive mt-1">{errors.department}</p>
+                <p className="contact-error">{errors.department}</p>
               )}
             </div>
 
             <div>
-              <Label htmlFor="name" className="text-base">
-                ご担当者名 <span className="text-destructive">*</span>
+              <Label htmlFor="name" className="contact-label">
+                ご担当者名 <span className="contact-required">*</span>
               </Label>
               <Input
                 id="name"
@@ -188,17 +191,17 @@ const Contact = () => {
                 aria-required="true"
                 value={formData.name}
                 onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                className="mt-2"
+                className="contact-input"
                 placeholder="例：山田 太郎"
               />
               {errors.name && (
-                <p className="text-sm text-destructive mt-1">{errors.name}</p>
+                <p className="contact-error">{errors.name}</p>
               )}
             </div>
 
             <div>
-              <Label htmlFor="email" className="text-base">
-                メールアドレス <span className="text-destructive">*</span>
+              <Label htmlFor="email" className="contact-label">
+                メールアドレス <span className="contact-required">*</span>
               </Label>
               <Input
                 id="email"
@@ -207,16 +210,16 @@ const Contact = () => {
                 aria-required="true"
                 value={formData.email}
                 onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                className="mt-2"
+                className="contact-input"
                 placeholder="example@company.co.jp"
               />
               {errors.email && (
-                <p className="text-sm text-destructive mt-1">{errors.email}</p>
+                <p className="contact-error">{errors.email}</p>
               )}
             </div>
 
             <div>
-              <Label htmlFor="phone" className="text-base">
+              <Label htmlFor="phone" className="contact-label">
                 電話番号（任意）
               </Label>
               <Input
@@ -224,17 +227,17 @@ const Contact = () => {
                 type="tel"
                 value={formData.phone}
                 onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
-                className="mt-2"
+                className="contact-input"
                 placeholder="例：03-1234-5678"
               />
               {errors.phone && (
-                <p className="text-sm text-destructive mt-1">{errors.phone}</p>
+                <p className="contact-error">{errors.phone}</p>
               )}
             </div>
 
             <div>
-              <Label htmlFor="message" className="text-base">
-                お問い合わせ内容 <span className="text-destructive">*</span>
+              <Label htmlFor="message" className="contact-label">
+                お問い合わせ内容 <span className="contact-required">*</span>
               </Label>
               <Textarea
                 id="message"
@@ -242,20 +245,20 @@ const Contact = () => {
                 aria-required="true"
                 value={formData.message}
                 onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-                className="mt-2 min-h-40"
+                className="contact-input contact-textarea"
                 placeholder="お問い合わせ内容をご記入ください。"
               />
               {errors.message && (
-                <p className="text-sm text-destructive mt-1">{errors.message}</p>
+                <p className="contact-error">{errors.message}</p>
               )}
             </div>
 
-            <div className="pt-6">
+            <div className="contact-submit">
               <Button 
                 type="submit" 
                 variant="hero" 
                 size="lg" 
-                className="w-full"
+                className="contact-button"
                 aria-label="お問い合わせを送信する"
                 disabled={isSubmitting}
               >
@@ -264,7 +267,7 @@ const Contact = () => {
             </div>
           </form>
 
-          <p className="text-sm text-muted-foreground text-center mt-8">
+          <p className="contact-note contact-privacy">
             ご入力いただいた情報は、お問い合わせへの回答およびご連絡のみに使用いたします。<br />
             個人情報の取り扱いについては、当社プライバシーポリシーに準じます。
           </p>

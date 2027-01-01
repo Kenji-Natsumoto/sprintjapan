@@ -1,0 +1,213 @@
+/* /contact only. The direct child selector avoids the services contact band. */
+.sj-page > .sj-native.sj-contact {
+  --contact-error: #FFB4BD;
+  text-align: left;
+  border-top: 0;
+  padding-bottom: 80px;
+  color-scheme: dark;
+}
+html[data-theme="light"] .sj-page > .sj-native.sj-contact {
+  --contact-error: #B4233A;
+  color-scheme: light;
+}
+.sj-page > .sj-native.sj-contact .contact-wrap { max-width: 808px; }
+.sj-page > .sj-native.sj-contact .contact-kicker {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.sj-page > .sj-native.sj-contact .contact-kicker-text {
+  color: var(--accent-text);
+  font: inherit;
+  letter-spacing: .08em;
+}
+.sj-page > .sj-native.sj-contact .contact-mail { width: 18px; height: 18px; flex-shrink: 0; }
+.sj-page > .sj-native.sj-contact .contact-lead {
+  margin-top: 16px;
+  max-width: 640px;
+  color: var(--muted);
+  font-size: 15px;
+  line-height: 1.8;
+}
+.sj-page > .sj-native.sj-contact .contact-form-area { padding-top: 56px; }
+.sj-page > .sj-native.sj-contact .contact-card {
+  padding: 32px;
+  background: var(--bg-card);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  min-width: 0;
+}
+.sj-page > .sj-native.sj-contact .contact-form { display: grid; gap: 24px; }
+.sj-page > .sj-native.sj-contact .contact-form > div { min-width: 0; }
+.sj-page > .sj-native.sj-contact .contact-label {
+  display: inline-block;
+  color: var(--text);
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.6;
+}
+.sj-page > .sj-native.sj-contact .contact-required { color: var(--contact-error); margin-left: 4px; }
+.sj-page > .sj-native.sj-contact .contact-input {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  height: 48px;
+  margin-top: 8px;
+  padding: 11px 14px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--bg);
+  color: var(--text);
+  font: inherit;
+  font-size: 16px;
+  line-height: 1.5;
+  box-shadow: none;
+  transition: border-color .15s ease, background-color .15s ease;
+}
+.sj-page > .sj-native.sj-contact .contact-textarea { height: auto; min-height: 160px; resize: vertical; }
+.sj-page > .sj-native.sj-contact .contact-input::placeholder { color: var(--muted); opacity: 1; }
+.sj-page > .sj-native.sj-contact .contact-input:hover:not(:disabled) { border-color: var(--accent-text); }
+.sj-page > .sj-native.sj-contact .contact-input:focus {
+  border-color: var(--accent-text);
+  outline: 2px solid var(--accent-text);
+  outline-offset: 2px;
+  box-shadow: none;
+}
+.sj-page > .sj-native.sj-contact .contact-input:focus-visible,
+.sj-page > .sj-native.sj-contact .contact-button:focus-visible {
+  outline: 3px solid var(--accent-text);
+  outline-offset: 4px;
+  box-shadow: none;
+}
+.sj-page > .sj-native.sj-contact .contact-input:disabled {
+  cursor: not-allowed;
+  background: var(--bg-card);
+  color: var(--muted);
+  opacity: .65;
+}
+.sj-page > .sj-native.sj-contact .contact-input:autofill {
+  background: var(--bg);
+  color: var(--text);
+  box-shadow: 0 0 0 1000px var(--bg) inset;
+}
+.sj-page > .sj-native.sj-contact .contact-input:-webkit-autofill {
+  -webkit-text-fill-color: var(--text);
+  caret-color: var(--text);
+  -webkit-box-shadow: 0 0 0 1000px var(--bg) inset;
+}
+.sj-page > .sj-native.sj-contact .contact-error {
+  margin-top: 8px;
+  color: var(--contact-error);
+  font-size: 14px;
+  line-height: 1.7;
+  overflow-wrap: anywhere;
+}
+.sj-page > .sj-native.sj-contact .contact-form > div:has(.contact-error) .contact-input { border-color: var(--contact-error); }
+.sj-page > .sj-native.sj-contact .contact-submit { padding-top: 8px; }
+.sj-page > .sj-native.sj-contact .contact-button {
+  width: 100%;
+  height: auto;
+  min-height: 48px;
+  padding: 14px 24px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  background: var(--sj-indigo-500);
+  color: #FFFFFF;
+  font: inherit;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.5;
+  white-space: normal;
+  cursor: pointer;
+  box-shadow: none;
+}
+.sj-page > .sj-native.sj-contact .contact-button:hover:not(:disabled) { background: var(--sj-indigo-600); }
+.sj-page > .sj-native.sj-contact .contact-button:disabled { opacity: .55; cursor: not-allowed; pointer-events: auto; }
+.sj-page > .sj-native.sj-contact .contact-note {
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.8;
+  overflow-wrap: anywhere;
+}
+.sj-page > .sj-native.sj-contact .contact-privacy { margin-top: 24px; text-align: center; }
+.sj-page > .sj-native.sj-contact-success .contact-success-card { text-align: center; padding: 48px 32px; }
+.sj-page > .sj-native.sj-contact-success .contact-success-icon {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 72px;
+  height: 72px;
+  margin: 0 auto 24px;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--sj-indigo-500) 12%, var(--bg-card));
+  color: var(--accent-text);
+}
+.sj-page > .sj-native.sj-contact-success .contact-success-title { font-size: clamp(24px, 3vw, 32px); }
+.sj-page > .sj-native.sj-contact-success .contact-success-copy { color: var(--text); margin-top: 20px; line-height: 1.9; }
+.sj-page > .sj-native.sj-contact-success .contact-success-actions { margin-top: 32px; }
+.sj-page > .sj-native.sj-contact-success .contact-back {
+  width: auto;
+  margin-top: 20px;
+  border-color: var(--line);
+  background: var(--bg);
+  color: var(--accent-text);
+}
+.sj-page > .sj-native.sj-contact-success .contact-back:hover {
+  background: color-mix(in srgb, var(--sj-indigo-500) 12%, var(--bg-card));
+  border-color: var(--accent-text);
+}
+/* Radix toasts are outside SjShell. Apply only while the contact root exists.
+   Fallbacks mirror SjShell tokens because the portal cannot inherit them. */
+body:has(.sj-page > .sj-native.sj-contact) [role="region"]:has(> ol) {
+  --contact-toast-bg: var(--bg-card, #111631);
+  --contact-toast-line: var(--line, #232A3F);
+  --contact-toast-text: var(--text, #F2F2F0);
+  --contact-toast-muted: var(--muted, #98A2B8);
+  --contact-toast-accent: var(--accent-text, #8B9CFF);
+  --contact-toast-error: #FFB4BD;
+}
+html[data-theme="light"] body:has(.sj-page > .sj-native.sj-contact) [role="region"]:has(> ol) {
+  --contact-toast-bg: #FFFFFF;
+  --contact-toast-line: #DFE4F0;
+  --contact-toast-text: #15181F;
+  --contact-toast-muted: #5B6472;
+  --contact-toast-accent: #2338D6;
+  --contact-toast-error: #B4233A;
+}
+body:has(.sj-page > .sj-native.sj-contact) [role="region"] > ol > li[role="status"] {
+  background: var(--contact-toast-bg);
+  color: var(--contact-toast-text);
+  border: 1px solid var(--contact-toast-line);
+  border-left: 3px solid var(--contact-toast-accent);
+  border-radius: 14px;
+  padding: 20px 40px 20px 20px;
+  box-shadow: 0 12px 32px rgb(0 0 0 / .18);
+  font-family: "Hiragino Sans", "Noto Sans JP", "Yu Gothic", Meiryo, sans-serif;
+  overflow-wrap: anywhere;
+}
+body:has(.sj-page > .sj-native.sj-contact) [role="region"] > ol > li.destructive { border-left-color: var(--contact-toast-error); }
+body:has(.sj-page > .sj-native.sj-contact) [role="region"] > ol > li.destructive > div > div:first-child { color: var(--contact-toast-error); }
+body:has(.sj-page > .sj-native.sj-contact) [role="region"] > ol > li > div > div:last-child:not(:first-child) { color: var(--contact-toast-muted); opacity: 1; }
+body:has(.sj-page > .sj-native.sj-contact) [role="region"] > ol > li [toast-close] {
+  color: var(--contact-toast-muted);
+  opacity: 1;
+}
+body:has(.sj-page > .sj-native.sj-contact) [role="region"] > ol > li [toast-close]:hover { color: var(--contact-toast-text); }
+body:has(.sj-page > .sj-native.sj-contact) [role="region"] > ol > li:focus-visible,
+body:has(.sj-page > .sj-native.sj-contact) [role="region"] > ol > li [toast-close]:focus-visible {
+  outline: 3px solid var(--contact-toast-accent);
+  outline-offset: 3px;
+  box-shadow: none;
+}
+@media (max-width: 768px) {
+  .sj-page > .sj-native.sj-contact { padding-bottom: 56px; }
+  .sj-page > .sj-native.sj-contact .wrap { padding-left: 20px; padding-right: 20px; }
+  .sj-page > .sj-native.sj-contact .contact-form-area { padding-top: 40px; }
+  .sj-page > .sj-native.sj-contact .contact-card { padding: 24px 20px; }
+  .sj-page > .sj-native.sj-contact .contact-success-card { padding: 32px 20px; }
+  .sj-page > .sj-native.sj-contact .contact-success-title { font-size: 26px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sj-page > .sj-native.sj-contact .contact-input { transition: none; }
+}
