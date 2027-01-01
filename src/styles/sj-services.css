@@ -19,3 +19,35 @@
 }
 
 .sj-page .sj-native .svc-card p.svc-sub{flex:none; margin:-4px 0 4px; font-size:14px; font-weight:600; line-height:1.6; color:var(--accent-text); white-space:nowrap}
+
+/* サービス一覧だけ：通常表示の統一と、既存リンクのクリック領域拡張 */
+.sj-page .sj-native .svc-list .svc-cards .svc-card{
+  position:relative; cursor:pointer; border-color:var(--line); background:var(--bg-card);
+  transition:border-color .2s ease, background-color .2s ease, box-shadow .2s ease;
+}
+.sj-page .sj-native .svc-list .svc-cards .svc-card .svc-link{position:static; border-radius:inherit}
+.sj-page .sj-native .svc-list .svc-cards .svc-card .svc-link::after{
+  content:""; position:absolute; inset:0; border-radius:inherit;
+}
+.sj-page .sj-native .svc-list .svc-cards .svc-card:hover,
+.sj-page .sj-native .svc-list .svc-cards .svc-card:has(.svc-link:focus-visible){
+  border-color:var(--sj-indigo-400);
+  background:color-mix(in srgb, var(--sj-indigo-400) 15%, var(--bg-card));
+  box-shadow:0 0 20px color-mix(in srgb, var(--sj-indigo-400) 16%, transparent);
+}
+.sj-page .sj-native .svc-list .svc-cards .svc-card:has(.svc-link:focus-visible){
+  outline:2px solid var(--sj-indigo-400); outline-offset:4px;
+}
+.sj-page .sj-native .svc-list .svc-cards .svc-card .svc-link:focus-visible{outline:none}
+html[data-theme="light"] .sj-page .sj-native .svc-list .svc-cards .svc-card:hover,
+html[data-theme="light"] .sj-page .sj-native .svc-list .svc-cards .svc-card:has(.svc-link:focus-visible){
+  border-color:var(--sj-indigo-500);
+  background:color-mix(in srgb, var(--sj-indigo-500) 6%, var(--bg-card));
+  box-shadow:0 0 20px color-mix(in srgb, var(--sj-indigo-500) 10%, transparent);
+}
+html[data-theme="light"] .sj-page .sj-native .svc-list .svc-cards .svc-card:has(.svc-link:focus-visible){
+  outline-color:var(--sj-indigo-500);
+}
+@media (prefers-reduced-motion:reduce){
+  .sj-page .sj-native .svc-list .svc-cards .svc-card{transition:none}
+}
