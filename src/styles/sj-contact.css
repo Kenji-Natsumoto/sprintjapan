@@ -11,6 +11,7 @@ html[data-theme="light"] .sj-page > .sj-native.sj-contact {
   color-scheme: light;
 }
 .sj-page > .sj-native.sj-contact .contact-wrap { max-width: 808px; }
+.sj-page > .sj-native.sj-contact:not(.sj-contact-success) .phero .wrap { max-width: 808px; }
 .sj-page > .sj-native.sj-contact .contact-kicker {
   display: flex;
   align-items: center;
@@ -19,12 +20,14 @@ html[data-theme="light"] .sj-page > .sj-native.sj-contact {
 .sj-page > .sj-native.sj-contact .contact-kicker-text {
   color: var(--accent-text);
   font: inherit;
+  font-size: 16px;
+  line-height: 1.6;
   letter-spacing: .08em;
 }
 .sj-page > .sj-native.sj-contact .contact-mail { width: 18px; height: 18px; flex-shrink: 0; }
 .sj-page > .sj-native.sj-contact .contact-lead {
   margin-top: 16px;
-  max-width: 640px;
+  max-width: none;
   color: var(--muted);
   font-size: 15px;
   line-height: 1.8;
@@ -207,6 +210,10 @@ body:has(.sj-page > .sj-native.sj-contact) [role="region"] > ol > li [toast-clos
   .sj-page > .sj-native.sj-contact .contact-card { padding: 24px 20px; }
   .sj-page > .sj-native.sj-contact .contact-success-card { padding: 32px 20px; }
   .sj-page > .sj-native.sj-contact .contact-success-title { font-size: 26px; }
+  .sj-page > .sj-native.sj-contact .contact-privacy,
+  .sj-page > .sj-native.sj-contact .contact-success-copy,
+  .sj-page > .sj-native.sj-contact .contact-success-title,
+  .sj-page > .sj-native.sj-contact .contact-success-actions .contact-note { text-wrap: pretty; }
 }
 @media (prefers-reduced-motion: reduce) {
   .sj-page > .sj-native.sj-contact .contact-input { transition: none; }
