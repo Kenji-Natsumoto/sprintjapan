@@ -192,6 +192,9 @@ html[data-theme="light"] .sj-home .nav img{filter:invert(1)}
 .sj-home .sj-photo::after{content:""; position:absolute; inset:0; pointer-events:none; background:linear-gradient(145deg,rgba(11,13,18,.12),rgba(17,22,49,.3) 55%,rgba(46,73,255,.24))}
 html[data-theme="light"] .sj-home .sj-photo::after{background:linear-gradient(145deg,rgba(11,13,18,.04),rgba(17,22,49,.12) 55%,rgba(46,73,255,.14))}
 .sj-home .card .sj-photo{margin:-36px -28px 28px; border-radius:7px 7px 0 0; aspect-ratio:8 / 5; flex:none; pointer-events:none}
+.sj-home #services .cards .card .sj-photo{aspect-ratio:1200 / 630}
+.sj-home #services .cards > .card:nth-child(1) .sj-photo img{width:100%; height:100%; object-fit:cover; object-position:50% 30%}
+.sj-home #services .cards > .card:nth-child(2) .sj-photo img{width:100%; height:100%; object-fit:cover; object-position:50% 0%}
 .sj-home .card .no{font-family:ui-monospace,Menlo,monospace; font-size:11px; letter-spacing:.2em; color:var(--accent-text); display:block; margin-bottom:18px; text-transform:uppercase}
 .sj-home .card h3{font-size:20px; margin-bottom:14px}
 .sj-home .card p{font-size:14px; color:var(--muted); flex:1}
@@ -413,8 +416,8 @@ html[data-theme="light"] .sj-home #insight .insight-cards .insight-card:has(.rea
 
 .sj-home section[id]{scroll-margin-top:72px}
 
-.sj-home .sj-photo[data-photo-slot="service-ai-ops"]{background:#0b0d12; aspect-ratio:8 / 5; min-height:0; padding:0}
-.sj-home .sj-photo[data-photo-slot="service-ai-ops"] img{width:100%; height:100%; object-fit:cover; object-position:50% 50%; padding:0}
+.sj-home .sj-photo[data-photo-slot="service-ai-ops"]{background:#0b0d12; aspect-ratio:1200 / 630; min-height:0; padding:0}
+.sj-home .sj-photo[data-photo-slot="service-ai-ops"] img{width:100%; height:100%; object-fit:contain; object-position:50% 50%; padding:0}
 .sj-home .sj-photo[data-photo-slot="service-ai-ops"]::after,
 html[data-theme="light"] .sj-home .sj-photo[data-photo-slot="service-ai-ops"]::after{background:linear-gradient(145deg,rgba(11,13,18,0),rgba(17,22,49,.03))}
 

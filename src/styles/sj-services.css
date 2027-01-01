@@ -7,6 +7,9 @@
 .sj-page .sj-native .svc-body{display:flex; flex-direction:column; gap:12px; padding:28px; flex:1; min-width:0}
 .sj-page .sj-native .svc-photo{position:relative; overflow:hidden; isolation:isolate; border-radius:13px 13px 0 0; aspect-ratio:8 / 5; pointer-events:none}
 .sj-page .sj-native .svc-photo img{display:block; width:100%; height:100%; object-fit:cover}
+.sj-page .sj-native .svc-list .svc-photo{aspect-ratio:1200 / 630}
+.sj-page .sj-native #keiei-lab .svc-photo img{width:100%; height:100%; object-fit:cover; object-position:50% 30%}
+.sj-page .sj-native .svc-list .svc-cards > .svc-card:nth-child(2) .svc-photo img{width:100%; height:100%; object-fit:cover; object-position:50% 0%}
 .sj-page .sj-native .svc-photo::after{content:""; position:absolute; inset:0; pointer-events:none; background:linear-gradient(145deg,rgba(11,13,18,.12),rgba(17,22,49,.3) 55%,rgba(46,73,255,.24))}
 html[data-theme="light"] .sj-page .sj-native .svc-photo::after{background:linear-gradient(145deg,rgba(11,13,18,.04),rgba(17,22,49,.12) 55%,rgba(46,73,255,.14))}
 .sj-page .sj-native .svc-audience{align-self:flex-start; border:1px solid var(--line); background:color-mix(in srgb,var(--accent) 6%,var(--bg-card)); border-radius:999px; padding:6px 12px; font-size:12px; line-height:1.6; color:var(--accent-text)}
@@ -64,7 +67,7 @@ html[data-theme="light"] .sj-page .sj-native .sj-contact .wrap{background:linear
   .sj-page .sj-native .sj-contact .wrap{padding:40px 20px}
 }
 
-.sj-page .sj-native .svc-card#ai-ops .svc-photo[data-photo-slot="service-ai-ops"]{background:#0b0d12; aspect-ratio:8 / 5; min-height:0; padding:0}
-.sj-page .sj-native .svc-card#ai-ops .svc-photo[data-photo-slot="service-ai-ops"] img{width:100%; height:100%; object-fit:cover; object-position:50% 50%; padding:0}
+.sj-page .sj-native .svc-card#ai-ops .svc-photo[data-photo-slot="service-ai-ops"]{background:#0b0d12; aspect-ratio:1200 / 630; min-height:0; padding:0}
+.sj-page .sj-native .svc-card#ai-ops .svc-photo[data-photo-slot="service-ai-ops"] img{width:100%; height:100%; object-fit:contain; object-position:50% 50%; padding:0}
 .sj-page .sj-native .svc-card#ai-ops .svc-photo[data-photo-slot="service-ai-ops"]::after,
 html[data-theme="light"] .sj-page .sj-native .svc-card#ai-ops .svc-photo[data-photo-slot="service-ai-ops"]::after{background:linear-gradient(145deg,rgba(11,13,18,0),rgba(17,22,49,.03))}
