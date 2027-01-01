@@ -8,7 +8,6 @@ export interface ServiceItem {
   description: string; // 何をするか（1行）
   to: string;
   linkLabel: string;
-  featured?: boolean;
 }
 
 export const SERVICES_PATH = '/services';
@@ -43,7 +42,6 @@ export const services: ServiceItem[] = [
     description: 'AIで作ったアプリを、公開後も安心して使い続けられるよう、AIと人の分担で保守します。当社の累計35個（稼働22・停止13）のアプリもこの形で守っています。',
     to: '/services/ai-ops',
     linkLabel: '保守の仕組みを見る',
-    featured: true,
   },
 ];
 

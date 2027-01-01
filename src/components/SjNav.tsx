@@ -125,7 +125,7 @@ const SjNav = ({ theme, toggleTheme }: Props) => {
           </button>
           <div id={ddId} className="sjn-dd-panel" hidden={!ddOpen}>
             {services.map((s) => (
-              <Link key={s.id} to={s.to} className={`sjn-dd-item${s.featured ? ' is-featured' : ''}`}>
+              <Link key={s.id} to={s.to} className="sjn-dd-item">
                 <span className="sjn-dd-name">{s.navLabel}</span>
                 <span className="sjn-dd-sub">{s.navSub ?? s.name}</span>
               </Link>
@@ -168,7 +168,7 @@ const SjNav = ({ theme, toggleTheme }: Props) => {
         </Link>
         <div className="sjn-menu-cards">
           {services.map((s) => (
-            <Link key={s.id} to={s.to} className={`sjn-menu-card${s.featured ? ' is-featured' : ''}`}>
+            <Link key={s.id} to={s.to} className="sjn-menu-card">
               <span className="sjn-menu-en">{s.en}</span>
               <span className="sjn-menu-name">{s.navLabel}</span>
               <span className="sjn-menu-sub">{s.navSub ?? s.name}</span>

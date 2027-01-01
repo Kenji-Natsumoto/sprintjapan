@@ -19,8 +19,6 @@
 :is(.sj-page,.sj-home) .nav .sjn-dd-item:focus-visible{background:rgba(139,156,255,.10); color:var(--text)}
 :is(.sj-page,.sj-home) .sjn-dd-name{font-size:14px; font-weight:600}
 :is(.sj-page,.sj-home) .sjn-dd-sub{font-size:12px; color:var(--muted); white-space:nowrap}
-:is(.sj-page,.sj-home) .nav .sjn-dd-item.is-featured{border:1px solid rgba(139,156,255,.35)}
-:is(.sj-page,.sj-home) .nav .sjn-dd-item.is-featured .sjn-dd-name{color:var(--accent-text)}
 :is(.sj-page,.sj-home) .nav .sjn-dd-all{font-size:12.5px; padding:8px 12px 4px; color:var(--accent-text)}
 
 /* スマホ（768px以下）: ロゴ＋テーマ＋☰ の1行。メニューはヘッダー直下に全画面 */
@@ -36,11 +34,8 @@
   :is(.sj-page,.sj-home) .sjn-menu-cards{display:grid; grid-template-columns:1fr; gap:10px}
   :is(.sj-page,.sj-home) .sjn-menu-card{display:flex; flex-direction:column; gap:4px; padding:14px; border:1px solid var(--line);
     border-radius:12px; background:var(--bg-card); color:var(--text)}
-  :is(.sj-page,.sj-home) .sjn-menu-card.is-featured{border-color:var(--accent);
-    background:linear-gradient(135deg, rgba(46,73,255,.22), rgba(46,73,255,.06))}
   :is(.sj-page,.sj-home) .sjn-menu-en{font-size:10.5px; letter-spacing:.08em; color:var(--accent-text); text-transform:uppercase}
   :is(.sj-page,.sj-home) .sjn-menu-name{font-size:17px; font-weight:700}
-  :is(.sj-page,.sj-home) .sjn-menu-card.is-featured .sjn-menu-name{font-size:20px}
   :is(.sj-page,.sj-home) .sjn-menu-sub{font-size:12px; color:var(--muted); white-space:nowrap}
   :is(.sj-page,.sj-home) .sjn-menu-links{display:flex; flex-direction:column; border-top:1px solid var(--line); margin-top:4px}
   :is(.sj-page,.sj-home) .sjn-menu-links a{padding:14px 2px; border-bottom:1px solid var(--line); color:var(--text); font-size:15px}

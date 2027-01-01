@@ -56,7 +56,7 @@ const Services = () => {
           <div className="wrap">
             <div className="svc-cards">
               {services.map((s, i) => (
-                <article key={s.id} id={s.id} className={`svc-card${s.featured ? ' is-featured' : ''}`}>
+                <article key={s.id} id={s.id} className="svc-card">
                   <span className="svc-no">
                     {String(i + 1).padStart(2, '0')} / {s.en}
                   </span>
