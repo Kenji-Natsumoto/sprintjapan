@@ -60,7 +60,7 @@ const Services = () => {
                 const photo = photoCredits[s.photoSlotId];
                 return (
                 <article key={s.id} id={s.id} className="svc-card">
-                  <div className="svc-photo">
+                  <div className="svc-photo" data-photo-slot={photo.slotId === 'service-ai-ops' ? photo.slotId : undefined}>
                     <img src={photo.src} alt={photo.alt} width={photo.width} height={photo.height} loading="lazy" decoding="async" />
                   </div>
                   <div className="svc-body">

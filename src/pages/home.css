@@ -412,3 +412,8 @@ html[data-theme="light"] .sj-home #insight .insight-cards .insight-card:has(.rea
 }
 
 .sj-home section[id]{scroll-margin-top:72px}
+
+.sj-home .sj-photo[data-photo-slot="service-ai-ops"]{background:#0b0d12}
+.sj-home .sj-photo[data-photo-slot="service-ai-ops"] img{object-fit:contain}
+.sj-home .sj-photo[data-photo-slot="service-ai-ops"]::after,
+html[data-theme="light"] .sj-home .sj-photo[data-photo-slot="service-ai-ops"]::after{background:linear-gradient(145deg,rgba(11,13,18,0),rgba(17,22,49,.03))}

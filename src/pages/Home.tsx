@@ -15,7 +15,7 @@ const THEME_KEY = 'sj-theme';
 const FutureFactoryHero = lazy(() => import('@/components/FutureFactoryHero'));
 
 const photo = (item: PhotoCredit) => (
-  <div className="sj-photo">
+  <div className="sj-photo" data-photo-slot={item.slotId === 'service-ai-ops' ? item.slotId : undefined}>
     <img src={item.src} alt={item.alt} width={item.width} height={item.height} loading="lazy" decoding="async" />
   </div>
 );

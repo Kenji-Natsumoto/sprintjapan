@@ -24,9 +24,9 @@ export const photoCredits = {
   'home-keiei-lab-block': {
     slotId: 'home-keiei-lab-block', file: 'src/assets/photos/home-keiei-lab-block.webp', src: homeKeieiLab,
     location: 'トップ / AIネイティブ経営ラボ',
-    sourceUrl: 'https://unsplash.com/photos/two-businessmen-talking-over-coffee-at-a-table-VpCJ42lG7sk',
-    license: 'Unsplash License（商用利用可・帰属表示不要）',
-    alt: 'テーブルを囲んで対話する人たちのイメージ', width: 960, height: 640,
+    sourceUrl: 'https://www.pexels.com/photo/man-in-black-suit-talking-a-woman-in-gray-blazer-7964543/',
+    license: 'Pexels License（商用利用可・帰属表示不要）',
+    alt: 'オフィスで向かい合って対話する2人のビジネスパーソンのイメージ', width: 960, height: 640,
     replaceWithKenjiPhoto: true, replaceNote: '健司さんの伴走対話・経営者面談の写真',
   },
   'service-keiei-lab': {
@@ -48,18 +48,18 @@ export const photoCredits = {
   'service-ai-ops': {
     slotId: 'service-ai-ops', file: 'src/assets/photos/service-ai-ops.webp', src: serviceAiOps,
     location: 'トップ・サービス一覧 / アプリのAI運用保守',
-    sourceUrl: 'https://unsplash.com/photos/hands-typing-on-a-laptop-keyboard-at-a-desk-lMScFOdgRNg',
-    license: 'Unsplash License（商用利用可・帰属表示不要）',
-    alt: 'ノートパソコンで作業する手元のイメージ', width: 960, height: 600,
-    replaceWithKenjiPhoto: false, replaceNote: '任意：確認・運用作業の写真',
+    sourceUrl: 'https://sprintjapan.net/news/ai-human-hybrid-ops-service',
+    license: '自社ニュース画像のトリミング',
+    alt: 'AIと人による運用保守のSlack状態監視の画面イメージ', width: 960, height: 600,
+    replaceWithKenjiPhoto: false, replaceNote: '差し替え不要',
   },
   'home-signity': {
     slotId: 'home-signity', file: 'src/assets/photos/home-signity.webp', src: homeSignity,
     location: 'トップ / Powered by Signity',
-    sourceUrl: 'https://unsplash.com/photos/a-modern-meeting-room-with-a-large-wooden-table-Zf0PaiE4bt8',
+    sourceUrl: 'https://unsplash.com/photos/a-blue-background-with-lines-and-dots-xuTJZ7uD7PI',
     license: 'Unsplash License（商用利用可・帰属表示不要）',
-    alt: '大きなテーブルのある会議室のイメージ', width: 960, height: 640,
-    replaceWithKenjiPhoto: true, replaceNote: '健司さんの実運用デスク・会議室の写真※機密画面なし',
+    alt: 'つながる青い点と線でデジタルデータを表した抽象イメージ', width: 960, height: 640,
+    replaceWithKenjiPhoto: false, replaceNote: '任意：健司さんの実運用デスク・会議室の写真※機密画面なし',
   },
   'home-insight-ace': {
     slotId: 'home-insight-ace', file: 'src/assets/photos/home-insight-ace.webp', src: homeInsightAce,

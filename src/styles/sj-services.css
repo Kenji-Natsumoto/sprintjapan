@@ -67,3 +67,8 @@ html[data-theme="light"] .sj-page .sj-native .sj-contact .wrap{background:linear
 @media (max-width:768px){
   .sj-page .sj-native .sj-contact .wrap{padding:40px 20px}
 }
+
+.sj-page .sj-native .svc-card#ai-ops .svc-photo[data-photo-slot="service-ai-ops"]{background:#0b0d12}
+.sj-page .sj-native .svc-card#ai-ops .svc-photo[data-photo-slot="service-ai-ops"] img{object-fit:contain}
+.sj-page .sj-native .svc-card#ai-ops .svc-photo[data-photo-slot="service-ai-ops"]::after,
+html[data-theme="light"] .sj-page .sj-native .svc-card#ai-ops .svc-photo[data-photo-slot="service-ai-ops"]::after{background:linear-gradient(145deg,rgba(11,13,18,0),rgba(17,22,49,.03))}
