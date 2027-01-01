@@ -3,8 +3,8 @@
 // 出典：SPJ編集の確定原稿（2026-11-02）。構成はSPJ企画の情報設計どおり。
 // 守ること：アプリ数は「35個（稼働22・停止13）」のみ。実測で確認できない数字は載せない。
 
-export const AI_OPS_PATH = '/ai-ops';
-export const AI_OPS_CANONICAL = 'https://sprintjapan.net/ai-ops';
+export const AI_OPS_PATH = '/services/ai-ops';
+export const AI_OPS_CANONICAL = 'https://sprintjapan.net/services/ai-ops';
 const SITE_URL = 'https://sprintjapan.net/';
 const SITE_NAME = 'スプリントジャパン株式会社';
 

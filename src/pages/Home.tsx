@@ -120,7 +120,7 @@ const Home = () => {
             <h2>すべての会社に、AI経営チームを。</h2>
             <p>従業員10人以下の会社の経営者と幹部が、AIを使って自社の課題を自分たちで解いていけるようになるための場です。1回120分までの講義、オンラインの黙々会（月1〜2回）、会社向けの現場訪問で伴走します。</p>
             <Link
-              to="/service/ai-native-management-lab"
+              to="/services/ai-native-management-lab"
               className="btn btn-primary"
               onClick={() => trackEvent({ category: 'navigation', action: 'home_keiei_lab_click', label: 'home_keiei_lab_block' })}
             >

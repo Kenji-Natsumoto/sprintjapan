@@ -157,7 +157,7 @@ const WhitepaperThanks = () => {
             <section className="wp-next">
               <div className="wrap">
                 <p>
-                  <Link to="/ai-ops" className="wp-link">35個のアプリをAIと人で保守する方法を読む <span aria-hidden="true">→</span></Link>
+                  <Link to="/services/ai-ops" className="wp-link">35個のアプリをAIと人で保守する方法を読む <span aria-hidden="true">→</span></Link>
                 </p>
                 {typeof access.uses === 'number' && typeof access.max_uses === 'number' && (
                   <p className="wp-note">

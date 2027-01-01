@@ -1,0 +1,14 @@
+/* /services/ai-practice-community（AI実践コミュニティ）— sj-shell.css のトークンを使う */
+.sj-page .sj-apc .apc-sub{margin-top:14px; font-size:17px; font-weight:600; line-height:1.6; color:var(--accent-text)}
+.sj-page .sj-apc .apc-lead{margin-top:24px; max-width:680px; font-size:16px; line-height:1.9; color:var(--text)}
+.sj-page .sj-apc .apc-note{margin-top:20px; max-width:680px; padding:18px 22px; border:1px solid var(--line); border-left:3px solid var(--accent);
+  border-radius:10px; background:var(--bg-card); font-size:15px; line-height:1.9; color:var(--muted)}
+.sj-page .sj-apc .apc-archive h2{font-size:clamp(20px,2.6vw,26px); margin-bottom:20px}
+.sj-page .sj-apc a.apc-link{display:inline-block; color:var(--accent-text); font-size:15px; font-weight:600}
+.sj-page .sj-apc a.apc-link:hover{text-decoration:underline}
+.sj-page .sj-apc .sj-contact h2{margin-bottom:28px}
+@media (max-width:768px){
+  .sj-page .sj-apc .apc-sub{font-size:15.5px}
+  .sj-page .sj-apc .apc-lead{font-size:15px}
+  .sj-page .sj-apc .apc-note{padding:16px 18px; font-size:14.5px}
+}

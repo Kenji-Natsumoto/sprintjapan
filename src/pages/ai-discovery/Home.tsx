@@ -104,6 +104,11 @@ const AIDiscoveryHome = () => {
 
       {/* Hero */}
       <section className="container mx-auto max-w-6xl px-5 pt-14 md:pt-20 pb-16">
+        <p className="mb-8 text-sm">
+          <Link to="/services/ai-practice-community" className="font-medium text-[#c2410c] hover:text-[#ea580c] underline underline-offset-4 transition-colors">
+            AI実践コミュニティのページはこちら →
+          </Link>
+        </p>
         <div className="grid md:grid-cols-[1.3fr_1fr] gap-8 items-stretch">
           <div>
             <SectionEyebrow>第5回目テーマ</SectionEyebrow>

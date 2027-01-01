@@ -28,6 +28,7 @@ import AIDiscoveryHome from "./pages/ai-discovery/Home";
 import { Session1, Session2, Session3, Session4, Session5, Session6 } from "./pages/ai-discovery/Worksheet";
 import Chat from "./pages/Chat";
 import AiOps from "./pages/AiOps";
+import AiPracticeCommunity from "./pages/AiPracticeCommunity";
 import WhitepaperStart from "./pages/whitepaper/WhitepaperStart";
 import WhitepaperThanks from "./pages/whitepaper/WhitepaperThanks";
 import Privacy from "./pages/Privacy";
@@ -103,18 +104,26 @@ const App = () => (
           <Route path="/ai-discovery-community/worksheets/session-5" element={<Session5 />} />
           <Route path="/ai-discovery-community/worksheets/session-6" element={<Session6 />} />
           <Route path="/services" element={<Services />} />
-          <Route path="/ai-ops" element={<AiOps />} />
-          <Route path="/ai-ops/" element={<AiOps />} />
+          {/* サービス3つは /services/ 配下。旧URLは転送のみ（消さない） */}
+          <Route path="/services/ai-ops" element={<AiOps />} />
+          <Route path="/services/ai-ops/" element={<AiOps />} />
+          <Route path="/ai-ops" element={<Navigate to="/services/ai-ops" replace />} />
+          <Route path="/ai-ops/" element={<Navigate to="/services/ai-ops" replace />} />
+          <Route path="/services/ai-practice-community" element={<AiPracticeCommunity />} />
+          <Route path="/services/ai-practice-community/" element={<AiPracticeCommunity />} />
           <Route path="/chat" element={<Chat />} />
           {/* AIネイティブ経営ラボ。旧URLは末尾スラッシュも含めて新URLへ転送する。 */}
-          <Route path="/service/ai-native-management-lab" element={<KeieiJuku />} />
+          <Route path="/services/ai-native-management-lab" element={<KeieiJuku />} />
+          <Route path="/services/ai-native-management-lab/" element={<KeieiJuku />} />
+          <Route path="/service/ai-native-management-lab" element={<Navigate to="/services/ai-native-management-lab" replace />} />
+          <Route path="/service/ai-native-management-lab/" element={<Navigate to="/services/ai-native-management-lab" replace />} />
           <Route path="/lp/ai-native-management-lab" element={<KeieiJukuLP />} />
-          <Route path="/service/ai-native-management-school" element={<Navigate to="/service/ai-native-management-lab" replace />} />
-          <Route path="/service/ai-native-management-school/" element={<Navigate to="/service/ai-native-management-lab" replace />} />
+          <Route path="/service/ai-native-management-school" element={<Navigate to="/services/ai-native-management-lab" replace />} />
+          <Route path="/service/ai-native-management-school/" element={<Navigate to="/services/ai-native-management-lab" replace />} />
           <Route path="/lp/ai-native-management-school" element={<Navigate to="/lp/ai-native-management-lab" replace />} />
           <Route path="/lp/ai-native-management-school/" element={<Navigate to="/lp/ai-native-management-lab" replace />} />
-          <Route path="/ai-native-management-school" element={<Navigate to="/service/ai-native-management-lab" replace />} />
-          <Route path="/ai-native-management-school/" element={<Navigate to="/service/ai-native-management-lab" replace />} />
+          <Route path="/ai-native-management-school" element={<Navigate to="/services/ai-native-management-lab" replace />} />
+          <Route path="/ai-native-management-school/" element={<Navigate to="/services/ai-native-management-lab" replace />} />
           {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
           <Route path="*" element={<NotFound />} />
         </Routes>

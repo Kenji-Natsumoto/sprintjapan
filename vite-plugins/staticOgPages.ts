@@ -21,9 +21,13 @@ import {
 } from '../src/data/aiOpsData';
 import { SITE_DEFAULT_DESCRIPTION, SITE_DEFAULT_TITLE } from '../src/data/siteMeta';
 import { PROFILE_PATH, profileMeta } from '../src/data/profileMeta';
-import { SERVICES_PATH, servicesMeta } from '../src/data/servicesData';
+import { SERVICES_PATH, services, servicesMeta } from '../src/data/servicesData';
+import { keieiJukuMeta } from '../src/data/keieiJukuContent';
+import { AI_PRACTICE_COMMUNITY_PATH, aiPracticeCommunityMeta } from '../src/data/aiPracticeCommunityData';
 
 const SITE_ORIGIN = 'https://sprintjapan.net';
+// 経営ラボのURLは servicesData.ts が正本
+const KEIEI_LAB_PATH = services.find((s) => s.id === 'keiei-lab')!.to;
 const SITE_NAME = 'スプリントジャパン株式会社';
 const START = '<!-- seo:start -->';
 const END = '<!-- seo:end -->';
@@ -56,6 +60,28 @@ const pages = (): OgPage[] => [
     ogDescription: servicesMeta.description,
     twitterTitle: servicesMeta.title,
     twitterDescription: servicesMeta.description,
+    ogType: 'website',
+    siteDefaultImage: true,
+  },
+  {
+    route: KEIEI_LAB_PATH,
+    title: keieiJukuMeta.title,
+    description: keieiJukuMeta.description,
+    ogTitle: keieiJukuMeta.title,
+    ogDescription: keieiJukuMeta.description,
+    twitterTitle: keieiJukuMeta.title,
+    twitterDescription: keieiJukuMeta.description,
+    ogType: 'website',
+    siteDefaultImage: true,
+  },
+  {
+    route: AI_PRACTICE_COMMUNITY_PATH,
+    title: aiPracticeCommunityMeta.title,
+    description: aiPracticeCommunityMeta.description,
+    ogTitle: aiPracticeCommunityMeta.title,
+    ogDescription: aiPracticeCommunityMeta.description,
+    twitterTitle: aiPracticeCommunityMeta.title,
+    twitterDescription: aiPracticeCommunityMeta.description,
     ogType: 'website',
     siteDefaultImage: true,
   },
