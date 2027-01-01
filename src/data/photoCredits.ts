@@ -1,4 +1,4 @@
-import homeKeieiLab from '@/assets/photos/home-keiei-lab-block.webp';
+import homeKeieiLab from '@/assets/photos/home-keiei-lab-robots.webp';
 import serviceKeieiLab from '@/assets/photos/service-keiei-lab.webp';
 import serviceCommunity from '@/assets/photos/service-community.webp';
 import serviceAiOps from '@/assets/news-2026-hybrid-ops.png';
@@ -10,6 +10,7 @@ export interface PhotoCredit {
   file: string;
   src: string;
   location: string;
+  source?: string;
   sourceUrl: string;
   license: string;
   alt: string;
@@ -22,12 +23,13 @@ export interface PhotoCredit {
 // 出典・ライセンスは提供された写真台帳に基づく。人物写真はサービスのイメージ。
 export const photoCredits = {
   'home-keiei-lab-block': {
-    slotId: 'home-keiei-lab-block', file: 'src/assets/photos/home-keiei-lab-block.webp', src: homeKeieiLab,
+    slotId: 'home-keiei-lab-block', file: 'src/assets/photos/home-keiei-lab-robots.webp', src: homeKeieiLab,
     location: 'トップ / AIネイティブ経営ラボ',
-    sourceUrl: 'https://www.pexels.com/photo/man-in-black-suit-talking-a-woman-in-gray-blazer-7964543/',
-    license: 'Pexels License（商用利用可・帰属表示不要）',
-    alt: 'オフィスで向かい合って対話する2人のビジネスパーソンのイメージ', width: 960, height: 640,
-    replaceWithKenjiPhoto: true, replaceNote: '健司さんの伴走対話・経営者面談の写真',
+    source: '健司さん提供',
+    sourceUrl: '',
+    license: '自社素材',
+    alt: '会議室で3体の白いロボットに向かい、手振りを交えて話す男性のイメージ', width: 1440, height: 960,
+    replaceWithKenjiPhoto: false, replaceNote: '差し替え不要',
   },
   'service-keiei-lab': {
     slotId: 'service-keiei-lab', file: 'src/assets/photos/service-keiei-lab.webp', src: serviceKeieiLab,
