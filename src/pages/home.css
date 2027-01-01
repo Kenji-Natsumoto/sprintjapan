@@ -417,7 +417,7 @@ html[data-theme="light"] .sj-home #insight .insight-cards .insight-card:has(.rea
 .sj-home section[id]{scroll-margin-top:72px}
 
 .sj-home .sj-photo[data-photo-slot="service-ai-ops"]{background:#0b0d12; aspect-ratio:1200 / 630; min-height:0; padding:0}
-.sj-home .sj-photo[data-photo-slot="service-ai-ops"] img{width:100%; height:100%; object-fit:contain; object-position:50% 50%; padding:0}
+.sj-home .sj-photo[data-photo-slot="service-ai-ops"] img{width:100%; height:100%; object-fit:cover; object-position:50% 100%; padding:0}
 .sj-home .sj-photo[data-photo-slot="service-ai-ops"]::after,
 html[data-theme="light"] .sj-home .sj-photo[data-photo-slot="service-ai-ops"]::after{background:linear-gradient(145deg,rgba(11,13,18,0),rgba(17,22,49,.03))}
 

@@ -1,7 +1,7 @@
 import homeKeieiLab from '@/assets/photos/home-keiei-lab-robots.webp';
 import serviceKeieiLab from '@/assets/photos/service-keiei-lab.webp';
 import serviceCommunity from '@/assets/photos/service-community.webp';
-import serviceAiOps from '@/assets/news-2026-hybrid-ops.png';
+import serviceAiOps from '@/assets/photos/service-ai-ops-monitor.webp';
 import homeSignity from '@/assets/photos/home-signity.webp';
 import homeInsightAce from '@/assets/photos/home-insight-ace.webp';
 
@@ -48,11 +48,12 @@ export const photoCredits = {
     replaceWithKenjiPhoto: true, replaceNote: '健司さんのコミュニティ・勉強会の写真',
   },
   'service-ai-ops': {
-    slotId: 'service-ai-ops', file: 'src/assets/news-2026-hybrid-ops.png', src: serviceAiOps,
+    slotId: 'service-ai-ops', file: 'src/assets/photos/service-ai-ops-monitor.webp', src: serviceAiOps,
     location: 'トップ・サービス一覧 / アプリのAI運用保守',
-    sourceUrl: 'https://sprintjapan.net/news/ai-human-hybrid-ops-service',
-    license: '自社ニュース画像（元画像をそのまま使用）',
-    alt: 'AIアプリのAI／人間ハイブリッド運用保守サービスの開始を知らせるニュース画像', width: 1200, height: 630,
+    source: '健司さん提供',
+    sourceUrl: '',
+    license: '自社素材',
+    alt: '大型モニターが並ぶ監視室で、PCの前に座って監視する男性のイメージ', width: 1600, height: 904,
     replaceWithKenjiPhoto: false, replaceNote: '差し替え不要',
   },
   'home-signity': {
